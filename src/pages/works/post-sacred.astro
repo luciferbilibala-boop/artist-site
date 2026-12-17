@@ -7,6 +7,63 @@ const works = await getCollection('works');
 const ps = works.find(w => w.id.endsWith('post-sacred.md'));
 const { data } = ps!;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const filmVideoPath = `${base}/videos/you-have-not-arrived-god-is-not-born.mp4`;
+const filmPosterPath = `${base}/images/works/post-sacred/you-have-not-arrived-god-is-not-born-poster.jpg`;
+const filmPageUrl = new URL(`${base}/works/post-sacred/`, Astro.site).href;
+const filmVideoUrl = new URL(filmVideoPath, Astro.site).href;
+const filmPosterUrl = new URL(filmPosterPath, Astro.site).href;
+
+const filmTranscript = [
+  { time: '00:10–00:15', zh: '她每次来，都先敲两下。', en: 'She always knocked twice.' },
+  { time: '00:24–00:30', zh: '我还没有眼睛，鱼就认得她了。', en: 'The fish knew her before I had eyes.' },
+  { time: '00:37–00:43', zh: '那时候，她每天来换水。', en: 'She came every day to change the water.' },
+  { time: '01:02–01:06', zh: '后来，她给我浇水。', en: 'Later, she watered me.' },
+  { time: '01:09–01:14', zh: '等我终于看得见她，', en: 'By the time I could see her,' },
+  { time: '01:14–01:19', zh: '我的手却不见了。', en: 'my hands were gone.' },
+  { time: '01:56–02:02', zh: '她给我做了一只手。', en: 'She made me a hand.' },
+  { time: '02:07–02:12', zh: '后来，人们开始来拜我。', en: 'Then people came to worship me.' },
+  { time: '02:21–02:27', zh: '他们的愿望都很相像。', en: 'Their prayers were much alike.' },
+  { time: '02:29–02:36', zh: '“求您，让我父亲再活一天。”', en: '“Please, let my father live one more day.”' },
+  { time: '02:37–02:42', zh: '只有她，从没向我求过什么。', en: 'She alone had never asked me for anything.' },
+  { time: '03:21–03:27', zh: '那是我第一次向她祈祷。', en: 'That was the first time I prayed to her.' },
+];
+
+const filmDescription = 'Hydon BAI 以《后神圣时代》的四幅油画构成一段关于照料、依赖与信仰倒置的艺术短片：一个由人类维持的神，在从未索取的来访者缺席后，第一次向她祈祷。';
+const filmVideoJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: '你未至，神未生',
+  description: filmDescription,
+  thumbnailUrl: filmPosterUrl,
+  uploadDate: '2026-12-18',
+  dateCreated: '2026',
+  datePublished: '2026-12-18',
+  duration: 'PT4M50.125S',
+  contentUrl: filmVideoUrl,
+  embedUrl: `${filmPageUrl}#you-have-not-arrived-god-is-not-born`,
+  encodingFormat: 'video/mp4',
+  width: 1920,
+  height: 1080,
+  inLanguage: ['zh-CN', 'en'],
+  caption: 'Chinese and English on-screen subtitles with a complete transcript on the page.',
+  transcript: filmTranscript.map(cue => `${cue.zh} ${cue.en}`).join(' '),
+  creator: {
+    '@type': 'Person',
+    name: 'Hydon BAI（白海东）',
+    url: new URL(`${base}/about/`, Astro.site).href,
+  },
+  isPartOf: {
+    '@type': 'CreativeWorkSeries',
+    name: 'POST-SACRED（后神圣时代）',
+    url: filmPageUrl,
+  },
+  about: [
+    { '@type': 'VisualArtwork', name: 'Specimen（标本）', dateCreated: '2025', artMedium: 'Oil on canvas', url: `${filmPageUrl}#specimen` },
+    { '@type': 'VisualArtwork', name: 'Seed（种子）', dateCreated: '2025', artMedium: 'Oil on canvas', url: `${filmPageUrl}#seed` },
+    { '@type': 'VisualArtwork', name: 'Artificial Enlightenment（人工觉悟）', dateCreated: '2025', artMedium: 'Oil on canvas', url: `${filmPageUrl}#artificial-enlightenment` },
+    { '@type': 'VisualArtwork', name: 'The New Idol（新神）', dateCreated: '2025', artMedium: 'Oil on canvas', url: `${filmPageUrl}#the-new-idol` },
+  ],
+};
 
 const imageLookup = new Map();
 data.images?.forEach(img => imageLookup.set(img.src.split('/').pop(), img));
@@ -15,6 +72,7 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
 
 <Layout title="POST-SACRED — Works" description={data.subtitle}>
   <JsonLd slot="head" data={data} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(filmVideoJsonLd)}></script>
   <main class="reader">
     <a href={`${base}/works`} class="reader-back">← Works</a>
 
@@ -68,7 +126,7 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     </section>
 
     <!-- Specimen -->
-    <section class="reader-work">
+    <section class="reader-work" id="specimen">
       <div class="work-image">
         <img src={`${base}/images/works/post-sacred/specimen.jpg`} alt={imageAlt('specimen.jpg', 'Specimen 标本')} loading="lazy" decoding="async" />
       </div>
@@ -84,7 +142,7 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     </section>
 
     <!-- Seed -->
-    <section class="reader-work">
+    <section class="reader-work" id="seed">
       <div class="work-image">
         <img src={`${base}/images/works/post-sacred/seed.jpg`} alt={imageAlt('seed.jpg', 'Seed 种子')} loading="lazy" decoding="async" />
       </div>
@@ -117,7 +175,7 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     </section>
 
     <!-- Artificial Enlightenment -->
-    <section class="reader-work">
+    <section class="reader-work" id="artificial-enlightenment">
       <div class="work-image">
         <img src={`${base}/images/works/post-sacred/artificial-enlightenment.jpg`} alt={imageAlt('artificial-enlightenment.jpg', 'Artificial Enlightenment 人工觉悟')} loading="lazy" decoding="async" />
       </div>
@@ -133,7 +191,7 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     </section>
 
     <!-- The New Idol -->
-    <section class="reader-work">
+    <section class="reader-work" id="the-new-idol">
       <div class="work-image">
         <img src={`${base}/images/works/post-sacred/the-new-idol.jpg`} alt={imageAlt('the-new-idol.jpg', 'The New Idol 新神')} loading="lazy" decoding="async" />
       </div>
@@ -231,6 +289,99 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
           <p class="poem-en">All it needs is a structure &mdash;</p>
           <p class="poem-en">a space capable of holding meaning.</p>
         </div>
+      </div>
+    </section>
+
+    <div class="reader-rule"></div>
+
+    <!-- Art film -->
+    <section class="reader-film" id="you-have-not-arrived-god-is-not-born" aria-labelledby="film-title">
+      <header class="film-header">
+        <p class="film-kicker">艺术短片 · 2026</p>
+        <h2 id="film-title">你未至，神未生</h2>
+      </header>
+
+      <div class="film-player">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={filmPosterPath}
+          aria-label="播放艺术短片《你未至，神未生》"
+        >
+          <source src={filmVideoPath} type="video/mp4" />
+          <track
+            kind="captions"
+            srclang="zh"
+            label="中文 / English"
+            src={`${base}/videos/you-have-not-arrived-god-is-not-born.zh-en.vtt`}
+          />
+          您的浏览器不支持视频播放。下方提供完整中英文字导读与字幕。
+        </video>
+      </div>
+
+      <div class="film-statement">
+        <p>里尔克曾质疑过神明离开人之后是否还能自足；而在“后神圣时代”，被膜拜的偶像本身，也不过是借着系统与看护勉强运转的脆弱造物。「神性」是众人仰望时投射出的绝对高度，亦是剥去光环后、不敢面对明天的那一点依赖。现代人习惯把祈祷变成一场等价交换——求结果、求延寿、求一个不容置疑的回应；反倒是那个从不索取、只是日复一日走近的身影，让“被需要”本身变成了比奇迹更沉重的事。</p>
+        <p class="film-quote">“She alone had never asked me for anything.”</p>
+      </div>
+
+      <details class="film-reading">
+        <summary>文字导读与完整字幕 · Synopsis &amp; Transcript</summary>
+        <div class="film-reading-body">
+          <section aria-labelledby="film-guide-cn">
+            <h3 id="film-guide-cn">场景导读</h3>
+            <p>短片把《标本》《种子》《人工觉悟》《新神》视为同一身体的四个阶段。照料者每次到来先在玻璃外敲两下：水中的无头骨架尚未拥有眼睛，鱼已先认出她；她日复一日换水，维持这个被观察的生命。</p>
+            <p>水箱随后转化为花盆。她为骨骼与花浇水；当身体终于长出可以看见她的头部，双手却已消失。进入技术与医疗系统后，她又为它制造机械手，以输液、管路和日常照料使新的神保持运转。</p>
+            <p>人们开始前来膜拜，反复向神索求结果与延寿。唯独照料者从未祈求任何东西。当机械手向玻璃外回敲两次，关系发生倒置：被膜拜者第一次向她祈祷，并等待她再次到来。</p>
+            <p>片尾沿四幅原作的真实细节逆向回望这段生成过程，最后让四作同时出现：身体、照料与系统共同制造了神，而神也因此无法摆脱对人的依赖。</p>
+          </section>
+
+          <section lang="en" aria-labelledby="film-guide-en">
+            <h3 id="film-guide-en">Synopsis</h3>
+            <p>The film treats <em>Specimen</em>, <em>Seed</em>, <em>Artificial Enlightenment</em>, and <em>The New Idol</em> as four stages of one body. A caregiver knocks twice before every visit. Before the headless skeleton has eyes, the fish already recognise her; she changes its water, waters what begins to grow, and later gives it a mechanical hand.</p>
+            <p>Once people begin to worship the figure, prayer becomes an exchange for outcomes and longer life. The caregiver alone has never asked for anything. When the manufactured hand knocks back, the direction of faith reverses: the worshipped figure prays to her for the first time and waits for her return. The closing movement retraces the four paintings and reveals a god made—and kept alive—by human care.</p>
+          </section>
+
+          <section aria-labelledby="film-transcript-heading">
+            <h3 id="film-transcript-heading">片中字幕 · On-screen transcript</h3>
+            <ol class="film-transcript">
+              {filmTranscript.map(cue => (
+                <li>
+                  <time>{cue.time}</time>
+                  <span>{cue.zh}</span>
+                  <span lang="en">{cue.en}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </details>
+
+      <div class="film-credits">
+        <section>
+          <h3>原作 · Original paintings</h3>
+          <ul>
+            <li>《标本》 <em>Specimen</em>，2025，布面油画，40 × 60 cm</li>
+            <li>《种子》 <em>Seed</em>，2025，布面油画，50 × 60 cm</li>
+            <li>《人工觉悟》 <em>Artificial Enlightenment</em>，2025，布面油画，50 × 70 cm</li>
+            <li>《新神》 <em>The New Idol</em>，2025，布面油画，50 × 50 cm</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>文字参照 · Textual references</h3>
+          <ul>
+            <li><a href="https://zh.wikisource.org/wiki/雜阿含經（五十卷）/卷第_12">《杂阿含经》卷十二</a>：“此有故彼有，此起故彼起。”</li>
+            <li>莱纳·马利亚·里尔克（Rainer Maria Rilke），<a href="https://www.gutenberg.org/files/24288/24288-h/24288-h.htm"><em>Das Stunden-Buch</em>《时祷书》</a>。</li>
+          </ul>
+          <p class="film-credit-note">片中双语字幕为本片叙事文本，并非对上述文献的引语。</p>
+        </section>
+
+        <section>
+          <h3>声音与制作 · Sound &amp; production</h3>
+          <p>音乐与音效：本片原创配乐及合成音效。弦乐与竖琴采样来自 <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a>（Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell；采样编辑 Elan Hickler / Soundemote），采用 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>。</p>
+          <p>影像制作：分层 SVG 与代码驱动动画，使用 OpenAI Codex 辅助制作。片长 04:50.125；画面 1920 × 1080，24 fps；中英双语字幕。</p>
+        </section>
       </div>
     </section>
 
@@ -569,6 +720,177 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     border-top: 1px solid var(--color-border);
   }
 
+  /* Art film */
+  .reader-film {
+    max-width: 760px;
+    margin: calc(var(--spacing-xl) + 2rem) auto var(--spacing-xl);
+    scroll-margin-top: 5rem;
+  }
+
+  .film-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .film-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .film-header h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--color-text);
+  }
+
+  .film-player {
+    margin: 0 calc(-1 * var(--spacing-md)) var(--spacing-lg);
+    background: #101312;
+  }
+
+  .film-player video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #101312;
+  }
+
+  .film-statement,
+  .film-reading,
+  .film-credits {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .film-statement {
+    font-size: 1rem;
+    line-height: 1.95;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .film-quote {
+    margin-top: var(--spacing-md);
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .film-reading {
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .film-reading summary {
+    cursor: pointer;
+    padding: var(--spacing-md) 0;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .film-reading-body {
+    padding: 0 0 var(--spacing-lg);
+  }
+
+  .film-reading-body section + section,
+  .film-credits section + section {
+    margin-top: var(--spacing-lg);
+  }
+
+  .film-reading h3,
+  .film-credits h3 {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    font-weight: 400;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .film-reading p,
+  .film-credits p,
+  .film-credits li {
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+  }
+
+  .film-reading p + p,
+  .film-credits p + p {
+    margin-top: var(--spacing-sm);
+  }
+
+  .film-transcript {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .film-transcript li {
+    display: grid;
+    grid-template-columns: 5.75rem 1fr;
+    gap: 0.1rem var(--spacing-sm);
+    padding: 0.55rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent);
+  }
+
+  .film-transcript time {
+    grid-row: 1 / span 2;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    opacity: 0.65;
+    padding-top: 0.2rem;
+  }
+
+  .film-transcript span {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+
+  .film-transcript span[lang='en'] {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .film-credits {
+    border-left: 1px solid var(--color-border);
+    padding-left: var(--spacing-lg);
+  }
+
+  .film-credits ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .film-credits a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .film-credit-note {
+    margin-top: var(--spacing-xs) !important;
+    font-size: 0.75rem !important;
+    opacity: 0.75;
+  }
+
   /* Mobile */
   @media (max-width: 768px) {
     .reader {
@@ -584,7 +906,8 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     }
 
     .reader-opening-img,
-    .work-image {
+    .work-image,
+    .film-player {
       margin-left: calc(-1 * var(--spacing-sm));
       margin-right: calc(-1 * var(--spacing-sm));
     }
@@ -595,7 +918,8 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
     .work-text,
     .reader-stage,
     .reader-rule,
-    .reader-epilogue {
+    .reader-epilogue,
+    .reader-film {
       max-width: 100%;
     }
 
@@ -619,6 +943,23 @@ const imageAlt = (filename: string, fallback: string) => imageLookup.get(filenam
 
     .poem-title {
       font-size: 1.125rem;
+    }
+
+    .film-statement {
+      font-size: 0.9375rem;
+    }
+
+    .film-transcript li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+
+    .film-transcript time {
+      grid-row: auto;
+    }
+
+    .film-credits {
+      padding-left: var(--spacing-md);
     }
   }
 </style>
