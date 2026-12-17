@@ -9,10 +9,85 @@ if (!series) throw new Error('Evidence of the Illusion series not found');
 const { data } = series;
 const { Content } = await series.render();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const filmVideoPath = `${base}/videos/all-within-the-light-cone-is-fate.mp4`;
+const filmPosterPath = `${base}/images/works/evidence-of-the-illusion/all-within-the-light-cone-is-fate-poster.jpg`;
+const filmPageUrl = new URL(`${base}/works/evidence-of-the-illusion/`, Astro.site).href;
+const filmVideoUrl = new URL(filmVideoPath, Astro.site).href;
+const filmPosterUrl = new URL(filmPosterPath, Astro.site).href;
+
+const filmSceneGuide = [
+  {
+    label: '开场 · Opening',
+    factZh: '鸟、十字形结构与纸面墨痕从原作中进入运动；持灯者抵达陌生的观星台。',
+    factEn: 'A bird, a cross-like structure, and ink textures move out of the original print as a lamp-bearer arrives at an unfamiliar observatory.',
+  },
+  {
+    label: '观测 · Observation',
+    factZh: '两位观察者以虚构语言交谈，画面以中英双语字幕标示对话；触腕与吸盘在星光和器械之间显现。',
+    factEn: 'Two observers speak in a fictional language, captioned in Chinese and English, while tentacles and suckers emerge among starlight and instruments.',
+  },
+  {
+    label: '星图 · Star Map',
+    factZh: '观察者逐颗连接星光，并明确排除其中一颗：“这一颗不算。 / That one doesn’t count.”',
+    factEn: 'The observer joins stars one by one and explicitly excludes one of them: “That one doesn’t count.”',
+  },
+  {
+    label: '光行时 · Light Travel',
+    factZh: '字幕说明观星台与观察者相隔约一百万光年；观察者接收到的是光出发时的景象。',
+    factEn: 'The captions place the observatory roughly one million light-years away; the observers receive the scene as it was when the light departed.',
+  },
+  {
+    label: '当地的今天 · Present Day There',
+    factZh: '同一机位切到观星台当地的今天：灯光熄灭，塔群和圆环结构崩塌，残城逐渐退入深空。',
+    factEn: 'The same viewpoint cuts to the observatory’s present day: lights fail, towers and rings collapse, and the ruined city recedes into deep space.',
+  },
+  {
+    label: '片尾 · End Credits',
+    factZh: '片尾以三页呈现白海东《幻觉的证据》系列中的八件独幅版画。',
+    factEn: 'The end credits present eight monotypes from Hydon BAI’s Evidence of the Illusion across three pages.',
+  },
+];
+
+const filmDescription = '白海东以《幻觉的证据》独幅版画构成一部关于光行时、文明误读与有限视界的艺术短片：观察者把来自遥远过去的一点微光连成星图，并相信自己已经读懂了一切。';
+const filmVideoJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: '光锥之内皆命运',
+  alternateName: '星图 / In Our Image',
+  description: filmDescription,
+  thumbnailUrl: filmPosterUrl,
+  uploadDate: '2026-12-18',
+  dateCreated: '2026',
+  datePublished: '2026-12-18',
+  duration: 'PT3M3.018S',
+  contentUrl: filmVideoUrl,
+  embedUrl: `${filmPageUrl}#all-within-the-light-cone-is-fate`,
+  encodingFormat: 'video/mp4',
+  width: 1920,
+  height: 1080,
+  inLanguage: ['zh-CN', 'en'],
+  caption: 'Chinese and English captions are burned into the film; a bilingual scene guide is provided on this page.',
+  creator: {
+    '@type': 'Person',
+    name: 'Hydon BAI（白海东）',
+    url: new URL(`${base}/about/`, Astro.site).href,
+  },
+  isPartOf: {
+    '@type': 'CreativeWorkSeries',
+    name: '幻觉的证据 / Evidence of the Illusion',
+    url: filmPageUrl,
+  },
+  about: {
+    '@type': 'ItemList',
+    name: '白海东《幻觉的证据》独幅版画八件 / Eight monotypes from Evidence of the Illusion by Hydon BAI',
+    numberOfItems: 8,
+  },
+};
 ---
 
 <Layout title="幻觉的证据 — Works" description={data.description}>
   <JsonLd slot="head" data={data} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(filmVideoJsonLd)}></script>
   <main class="reader">
     <a href={`${base}/works`} class="reader-back">&larr; Works</a>
     <section class="reader-opening">
@@ -24,7 +99,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
     <div class="reader-rule"></div>
     {data.images?.map(image => (
-      <section class="reader-work">
+      <section class="reader-work" id={image.id}>
         <div class="work-image">
           <img src={`${base}${image.src}`} alt={image.altText || image.caption || ''} loading="lazy" decoding="async" />
         </div>
@@ -32,6 +107,83 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p class="work-meta">{image.year}, 独幅版画, {image.dimensions}</p>
       </section>
     ))}
+
+    <div class="reader-rule film-rule"></div>
+
+    <section class="film-section" id="all-within-the-light-cone-is-fate" aria-labelledby="film-title">
+      <header class="film-header">
+        <p class="film-kicker">艺术短片 · 2026</p>
+        <h2 id="film-title">光锥之内皆命运</h2>
+        <p class="film-inner-title">片内题名：星图 / In Our Image</p>
+      </header>
+
+      <div class="film-player-wrap">
+        <video
+          class="film-player"
+          controls
+          playsinline
+          preload="metadata"
+          poster={filmPosterPath}
+          aria-label="播放艺术短片《光锥之内皆命运》"
+        >
+          <source src={filmVideoPath} type="video/mp4" />
+          您的浏览器暂不支持 HTML5 视频播放。
+        </video>
+      </div>
+
+      <div class="film-statement">
+        <p>我们总习惯站在时间的下游，用当下的刻度去丈量那些早已沉入星海的废墟。</p>
+        <p>镜头掠过那颗静默星球上的残垣时，审视者往往带着某种隐秘的优越感——因为我们还活着，呼吸着，拥有更锋利的工具，便理所当然地将自己视作演化长河的终点，把前人的辉煌看作一场尚未成熟的演习。可真正令人震颤的，从来不是废墟的荒凉，而是当你拨开尘埃，看见那张凝固在石壁上的面孔时，竟在眉眼之间认出了自己的轮廓。相同的骨骼比例，相似的悲欢神情，甚至连望向星空时的微仰角度都如出一辙。原来我们并非更高等的造物，只是站在同一条窄道上的后来者，用自己的偏见，把镜子里的倒影误读成了他者。</p>
+        <p>在我们的叙事里，一个文明的倾覆是天崩地裂的史诗，是无数个夜晚的哀歌与灰烬。一个文明的倾覆，是语言失去最后一个懂得它的人，是无数人以为还会到来的明天。</p>
+        <p>可把镜头拉远，拉到足以容纳光年的黑暗里，那场惊心动魄的毁灭，不过是深空尽头一次微弱的闪烁。它甚至来不及惊动邻近的星云，便已归于沉寂，像一粒尘埃落进无风的深海。</p>
+        <p>可夜空总有星光在闪烁，下一颗星光也会如此，把那一点微光连进自己的星图，然后相信，已经读懂了这里的一切。</p>
+      </div>
+
+      <aside class="light-cone-note" aria-labelledby="light-cone-heading">
+        <h3 id="light-cone-heading">关于「光锥」</h3>
+        <p>由于光速有限，从一个事件出发的光，以及恰好能抵达这个事件的光，在时空图上勾出两个锥面。它们划定了哪些事件可能与它发生因果联系。落在光锥之外的事件，无法与这个事件直接交换信息。我们此刻看见的每一缕星光，其实都是宇宙寄来的旧信。信上写的是光出发时的样子，而我们有时会把这片有限的视界，误认作宇宙的全貌。</p>
+      </aside>
+
+      <details class="film-guide">
+        <summary>双语导读 · Bilingual Guide</summary>
+        <div class="guide-content">
+          <section aria-labelledby="guide-facts">
+            <h3 id="guide-facts">实片事实 · What appears and is heard</h3>
+            <ol class="scene-list">
+              {filmSceneGuide.map(scene => (
+                <li>
+                  <p class="scene-label">{scene.label}</p>
+                  <p>{scene.factZh}</p>
+                  <p class="guide-en">{scene.factEn}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="interpretation" aria-labelledby="guide-reading">
+            <h3 id="guide-reading">解读 · Interpretation</h3>
+            <p>影片将“观察者看见的过去”与“遥远地点正在发生的现在”并置。观察并不等于占有全貌：连接星光、命名和排除异常点，既是理解未知的方式，也会把观察者自身的尺度投射到他者之上。</p>
+            <p class="guide-en">The film sets the past seen by the observers beside the present unfolding at the distant site. Observation is not possession of the whole: connecting stars, naming patterns, and excluding anomalies can make the unknown intelligible while projecting the observer’s own measure onto another world.</p>
+          </section>
+        </div>
+      </details>
+
+      <div class="film-credits">
+        <section>
+          <h3>影片与原作 · FILM & ORIGINAL WORKS</h3>
+          <p>影片《星图 / In Our Image》取材自白海东（Hydon BAI）的独幅版画系列《幻觉的证据》，片尾呈现《吊灯》《过了桥才看得见的路标》等八件原作。</p>
+        </section>
+        <section>
+          <h3>影片与声音来源 · FILM & SOUND SOURCES</h3>
+          <ul>
+            <li><strong>座头鲸录音</strong>｜美国国家公园管理局（NPS）<a href="https://www.nps.gov/glba/learn/nature/soundclips.htm" target="_blank" rel="noreferrer">冰川湾国家公园与保护区声音档案</a></li>
+            <li><strong>配乐</strong>｜为本片编写的室内乐及观星台毁坏段新编乐段。弦乐与竖琴采样来自 <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noreferrer">VSCO 2 Community Edition</a>（Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell；采样编辑 Elan Hickler / Soundemote，<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a>）。部分旋律和低音写法参考巴赫《G弦上的咏叹调》，未使用该曲录音。</li>
+            <li><strong>吟唱与呼吸采样</strong>｜取自 Julia Wilkins、Prem Seetharaman、Alison Wahl、Bryan Pardo 的 <a href="https://doi.org/10.5281/zenodo.1442513" target="_blank" rel="noreferrer"><em>VocalSet: A Singing Voice Dataset</em> v1.2</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。采样经过剪辑、变调、重排、叠录和混响处理。</li>
+            <li><strong>虚构语言对白</strong>｜使用 <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noreferrer">Kokoro-82M v1.0</a> 本地合成。</li>
+          </ul>
+        </section>
+      </div>
+    </section>
     <div class="reader-end"></div>
   </main>
 </Layout>
@@ -251,6 +403,175 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     border-top: 1px solid var(--color-border);
   }
 
+  /* Art film */
+  .film-rule {
+    margin-top: calc(var(--spacing-xl) + 2rem);
+  }
+
+  .film-section {
+    margin-top: calc(var(--spacing-xl) + 2rem);
+  }
+
+  .film-header {
+    max-width: 680px;
+    margin: 0 auto var(--spacing-lg);
+  }
+
+  .film-kicker,
+  .film-inner-title {
+    font-family: var(--font-sans);
+    color: var(--color-text-muted);
+  }
+
+  .film-kicker {
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .film-header h2 {
+    margin: 0 0 var(--spacing-xs);
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .film-inner-title {
+    margin: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  .film-player-wrap {
+    margin: 0 calc(-1 * var(--spacing-md)) var(--spacing-xl);
+    background: #080808;
+  }
+
+  .film-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #080808;
+  }
+
+  .film-statement,
+  .light-cone-note,
+  .film-guide,
+  .film-credits {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .film-statement {
+    font-size: 1rem;
+    line-height: 1.95;
+    letter-spacing: 0.03em;
+  }
+
+  .film-statement p {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .light-cone-note {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .light-cone-note h3,
+  .guide-content h3,
+  .film-credits h3 {
+    margin: 0 0 var(--spacing-sm);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .light-cone-note p,
+  .guide-content p,
+  .film-credits p,
+  .film-credits li {
+    font-size: 0.875rem;
+    line-height: 1.85;
+  }
+
+  .film-guide {
+    margin-top: var(--spacing-xl);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .film-guide summary {
+    cursor: pointer;
+    padding: var(--spacing-md) 0;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .guide-content {
+    padding: var(--spacing-sm) 0 var(--spacing-lg);
+  }
+
+  .scene-list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .scene-list li {
+    margin-bottom: var(--spacing-md);
+    padding-left: 0.25rem;
+  }
+
+  .scene-list p {
+    margin: 0 0 0.2rem;
+  }
+
+  .scene-label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem !important;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+
+  .guide-en {
+    color: var(--color-text-muted);
+  }
+
+  .interpretation {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .film-credits {
+    margin-top: var(--spacing-xl);
+    display: grid;
+    gap: var(--spacing-xl);
+  }
+
+  .film-credits ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .film-credits li {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .film-credits a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
   /* Mobile */
   @media (max-width: 768px) {
     .reader {
@@ -291,6 +612,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .work-text,
     .reader-preface-cn {
       font-size: 0.9375rem;
+    }
+
+    .film-player-wrap {
+      margin-left: calc(-1 * var(--spacing-sm));
+      margin-right: calc(-1 * var(--spacing-sm));
+    }
+
+    .film-statement {
+      font-size: 0.9375rem;
+    }
+
+    .light-cone-note {
+      padding: var(--spacing-md);
     }
   }
 
