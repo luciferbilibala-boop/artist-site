@@ -1,7 +1,7 @@
 ---
 title: "前往应许之地"
 subtitle: "Toward the Promised Land"
-description: "The title artwork and core philosophy of 'Toward the Promised Land' series by Hydon BAI, mapping cosmic exploration onto the classical structure of an Odyssey."
+description: "The title artwork and core philosophy of 'Toward the Promised Land' series by Hydon BAI（白海东）, mapping cosmic exploration onto the classical structure of an Odyssey."
 coverImage: "/images/works/promised-land/odyssey-at-apogee.jpg"
 coverAltText: "A grand contemporary oil painting. In the foreground, four figures in pale blue robes stand closely together, their faces obscured by neoclassical blue sculptural masks or expressive stone-like faces with closed eyes. Above them, a large circular architectural portal or spaceship window opens up to a view of a massive, glowing orange planet casting a warm light into the dark cosmic background."
 order: 2
@@ -15,7 +15,7 @@ images:
     medium: "Oil on canvas"
     dimensions: "100 × 70 cm"
     year: "2020"
-    description: "The title artwork and core philosophy of 'Toward the Promised Land' series by Hydon BAI, mapping cosmic exploration onto the classical structure of an Odyssey."
+    description: "The title artwork and core philosophy of 'Toward the Promised Land' series by Hydon BAI（白海东）, mapping cosmic exploration onto the classical structure of an Odyssey."
   - src: "/images/works/promised-land/believers-and-exiles.jpg"
     id: "believers-and-exiles"
     caption: "《信徒与流放者》Believers and Exiles, 2020, 布面油画, 80 × 60 cm"
@@ -24,7 +24,7 @@ images:
     medium: "Oil on canvas"
     dimensions: "80 × 60 cm"
     year: "2020"
-    description: "An evocative contemporary oil painting 'Believers and Exiles' from the 'Promised Land' series by Hydon BAI, exploring space migration through the archetypes of keepers and wanderers."
+    description: "An evocative contemporary oil painting 'Believers and Exiles' from the 'Promised Land' series by Hydon BAI（白海东）, exploring space migration through the archetypes of keepers and wanderers."
   - src: "/images/works/promised-land/space-sheep-of-the-promised-land.jpg"
     id: "space-sheep-of-the-promised-land"
     caption: "《应许之地的太空羊》Space Sheep of the Promised Land, 2020, 布面油画, 70 × 70 cm"
@@ -33,7 +33,7 @@ images:
     medium: "Oil on canvas"
     dimensions: "70 × 70 cm"
     year: "2020"
-    description: "A compelling surrealist oil painting 'Space Sheep of the Promised Land' by Hydon BAI, juxtaposing biblical exodus motifs with cosmic pioneers through a flock of helmeted sheep."
+    description: "A compelling surrealist oil painting 'Space Sheep of the Promised Land' by Hydon BAI（白海东）, juxtaposing biblical exodus motifs with cosmic pioneers through a flock of helmeted sheep."
 ---
 
 ## 展览前言 Exhibition Introduction

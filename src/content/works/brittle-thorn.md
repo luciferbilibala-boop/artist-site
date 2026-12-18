@@ -1,7 +1,7 @@
 ---
 title: "徒花棘"
 subtitle: "The Brittle Thorn"
-description: "The Brittle Thorn by Hydon BAI — a 2025 oil painting series in which pomegranates, pistols, flowers, and domestic objects expose the fragility concealed within beauty, abundance, and everyday order."
+description: "The Brittle Thorn by Hydon BAI（白海东） — a 2025 oil painting series in which pomegranates, pistols, flowers, and domestic objects expose the fragility concealed within beauty, abundance, and everyday order."
 coverImage: "/images/works/brittle-thorn/the-sabotage.jpg"
 coverAltText: "A wide oil painting of a pale table covered with green leaves, white flowers, yellow fruit, and opened pomegranates. Dark red juice spreads across the cloth near an empty white plate. A brown metal handgun lies diagonally in the lower-right foreground, while glass vessels and flowering branches cast long shadows across the cool blue-green setting."
 order: 0

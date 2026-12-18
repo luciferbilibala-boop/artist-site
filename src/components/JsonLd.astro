@@ -5,6 +5,17 @@ interface Props {
     subtitle?: string;
     description?: string;
     coverImage?: string;
+    year?: string;
+    references?: Array<{
+      author: string;
+      authorZh: string;
+      title: string;
+      titleZh: string;
+      year: string;
+      publisher?: string;
+      locator: string;
+      url: string;
+    }>;
     images?: Array<{
       src: string;
       caption?: string;
@@ -50,6 +61,15 @@ const { data } = Astro.props;
 const siteUrl = (Astro.site?.href || '').replace(/\/$/, '');
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 const imageBase = siteUrl + basePath;
+const seriesUrl = new URL(Astro.url.pathname, Astro.site).href;
+const artistUrl = new URL(basePath + '/about/', Astro.site).href;
+const artist = {
+  '@type': 'Person',
+  '@id': artistUrl + '#artist',
+  name: 'Hydon BAI（白海东）',
+  alternateName: ['白海东', 'Hydon BAI'],
+  url: artistUrl,
+};
 
 function extractTitle(caption?: string): string {
   if (!caption) return '';
@@ -60,11 +80,18 @@ function buildArtwork(img: any) {
   const obj: Record<string, any> = {
     '@type': img.artworkType || 'VisualArtwork',
     name: extractTitle(img.caption),
+    creator: artist,
   };
   if (img.description) obj.description = img.description;
   if (img.year) obj.dateCreated = img.year;
   if (img.medium) obj.artMedium = img.medium;
   if (img.dimensions) {
+    const measure = img.dimensions.match(/^(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*cm$/i);
+    if (measure && measure[1] === measure[2]) {
+      const dimension = (value: string) => ({ '@type': 'QuantitativeValue', value: Number(value), unitCode: 'CMT' });
+      obj.height = dimension(measure[1]);
+      obj.width = dimension(measure[2]);
+    }
     obj.additionalProperty = [{
       '@type': 'PropertyValue',
       name: 'dimensions',
@@ -91,15 +118,33 @@ const jsonLd: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: seriesName,
+  url: seriesUrl,
 };
 
 if (seriesDesc) jsonLd.description = seriesDesc;
 
 const seriesEntity: Record<string, any> = {
   '@type': 'CreativeWorkSeries',
+  '@id': seriesUrl + '#series',
   name: seriesName,
+  creator: artist,
+  url: seriesUrl,
 };
 
+if (data.year) seriesEntity.dateCreated = data.year;
+if (data.references?.length) {
+  seriesEntity.inLanguage = ['zh-CN', 'en'];
+  seriesEntity.citation = data.references.map(ref => ({
+    '@type': 'Book',
+    name: ref.title,
+    alternateName: ref.titleZh,
+    author: { '@type': 'Person', name: ref.author, alternateName: ref.authorZh },
+    datePublished: ref.year,
+    ...(ref.publisher ? { publisher: { '@type': 'Organization', name: ref.publisher } } : {}),
+    pagination: ref.locator,
+    url: ref.url,
+  }));
+}
 if (seriesDesc) seriesEntity.description = seriesDesc;
 if (data.coverImage) seriesEntity.image = imageBase + data.coverImage;
 if (artworks.length > 0) seriesEntity.hasPart = artworks;

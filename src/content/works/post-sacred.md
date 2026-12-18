@@ -1,7 +1,7 @@
 ---
 title: "POST-SACRED"
 subtitle: "后神圣时代"
-description: "POST-SACRED series by Hydon BAI — oil paintings exploring the reconstruction of faith through deconstructed bodies, biological specimens, and cyber-spiritual systems in a post-human era."
+description: "POST-SACRED series by Hydon BAI（白海东） — oil paintings exploring the reconstruction of faith through deconstructed bodies, biological specimens, and cyber-spiritual systems in a post-human era."
 coverImage: "/images/works/post-sacred/specimen.jpg"
 coverAltText: "A crisp contemporary oil painting showcasing a headless and legless human skeletal torso suspended inside a transparent glass aquarium filled with water. Bright orange and white koi fish swim gently through the chest and pelvic bones, interspersed with pale pink roses growing out of the structure against a calm turquoise background."
 order: 3
@@ -15,7 +15,7 @@ images:
     medium: "Oil on canvas"
     dimensions: "40 × 60 cm"
     year: "2025"
-    description: "A contemporary oil painting 'Specimen' from the POST-SACRED series by Hydon BAI, stripping private identity to present the human skeletal frame as a biological and sacred monument."
+    description: "A contemporary oil painting 'Specimen' from the POST-SACRED series by Hydon BAI（白海东）, stripping private identity to present the human skeletal frame as a biological and sacred monument."
   - src: "/images/works/post-sacred/seed.jpg"
     id: "seed"
     caption: "Seed 种子, 2025, 布面油画, 50×60cm"
@@ -24,7 +24,7 @@ images:
     medium: "Oil on canvas"
     dimensions: "50 × 60 cm"
     year: "2025"
-    description: "An evocative surrealist oil painting 'Seed' by Hydon BAI, exploring faith regenerated where the human bone cage becomes a field of ecological rebirth."
+    description: "An evocative surrealist oil painting 'Seed' by Hydon BAI（白海东）, exploring faith regenerated where the human bone cage becomes a field of ecological rebirth."
   - src: "/images/works/post-sacred/artificial-enlightenment.jpg"
     id: "artificial-enlightenment"
     caption: "Artificial Enlightenment 人工觉悟, 2025, 布面油画, 50×70cm"
@@ -33,7 +33,7 @@ images:
     medium: "Oil on canvas"
     dimensions: "50 × 70 cm"
     year: "2025"
-    description: "A striking cyber-spiritual oil painting 'Artificial Enlightenment' by Hydon BAI, depicting a standing Buddha statue integrated into an artificial medical life-support system."
+    description: "A striking cyber-spiritual oil painting 'Artificial Enlightenment' by Hydon BAI（白海东）, depicting a standing Buddha statue integrated into an artificial medical life-support system."
   - src: "/images/works/post-sacred/the-new-idol.jpg"
     id: "the-new-idol"
     caption: "The New Idol 新神, 2025, 布面油画, 50×50cm"
@@ -42,5 +42,5 @@ images:
     medium: "Oil on canvas"
     dimensions: "50 × 50 cm"
     year: "2025"
-    description: "The final oil painting 'The New Idol' in the POST-SACRED series by Hydon BAI, capturing a meditating Buddha supported by an IV pole against a monolithic red screen."
+    description: "The final oil painting 'The New Idol' in the POST-SACRED series by Hydon BAI（白海东）, capturing a meditating Buddha supported by an IV pole against a monolithic red screen."
 ---

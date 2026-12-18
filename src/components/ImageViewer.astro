@@ -1,6 +1,6 @@
 ---
 interface Props {
-  images: Array<{ src: string; caption?: string }>;
+  images: Array<{ src: string; id?: string; caption?: string; altText?: string }>;
   layout?: 'grid' | 'stack' | 'masonry';
   gap?: 'sm' | 'md' | 'lg';
 }
@@ -14,10 +14,10 @@ const gridCols = images.length <= 2 ? 2 : 3;
 
 <div class="image-viewer" data-layout={layout} style={`--gap: ${gapMap[gap]}; --cols: ${gridCols}`}>
   {images.map(img => (
-    <figure class="image-item">
+    <figure class="image-item" id={img.id}>
       <img
         src={`${base}${img.src}`}
-        alt={img.caption ?? ''}
+        alt={img.altText ?? img.caption ?? ''}
         loading="lazy"
         decoding="async"
       />

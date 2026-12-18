@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
-  const bespokePages = new Set(['brittle-thorn', 'nobody', 'post-sacred', 'promised-land', 'absence']);
+  const bespokePages = new Set(['brittle-thorn', 'nobody', 'post-sacred', 'promised-land', 'absence', 'evidence-of-the-illusion']);
   return works
     .filter(work => !bespokePages.has(work.id.replace(/\.md$/, '')))
     .map(work => ({
@@ -21,7 +21,7 @@ const { Content } = await work.render();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Layout title={`${data.title} — Works`} description={data.subtitle}>
+<Layout title={`${data.title} — Works`} description={data.description || data.subtitle} ogImage={data.coverImage ? `${base}${data.coverImage}` : undefined}>
   <JsonLd slot="head" data={data} />
   <main class="series-detail page-padding">
     <header class="series-header">
@@ -33,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="series-cover">
       <img
         src={`${base}${data.coverImage}`}
-        alt={data.title}
+        alt={data.coverAltText ?? data.title}
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -43,6 +43,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <section class="series-text">
       <div class="text-content">
         <Content />
+        {data.references && data.references.length > 0 && (
+          <section class="series-references" aria-labelledby="series-references">
+            <h2 id="series-references">参考文献 <span lang="en">/ References</span></h2>
+            <ol>
+              {data.references.map(ref => (
+                <li>
+                  <p lang="en">
+                    {ref.author}. <cite>{ref.title}</cite>. {ref.publisher && `${ref.publisher}, `}{ref.year}. {ref.locator}.
+                    {' '}<a href={ref.url}>Read source</a>.
+                    {ref.quote && <>{' '}<q>{ref.quote}</q></>}
+                    {ref.note && <>{' '}{ref.note}</>}
+                  </p>
+                  <p lang="zh-CN">{ref.authorZh}，《{ref.titleZh}》（{ref.year}），{ref.locatorZh}。{ref.noteZh}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </div>
     </section>
 
@@ -138,6 +156,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     margin-bottom: var(--spacing-sm);
     font-size: 0.9375rem;
     line-height: 1.9;
+  }
+
+  .series-references {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .series-references ol {
+    padding-inline-start: 1.25rem;
+  }
+
+  .series-references li + li {
+    margin-top: var(--spacing-sm);
+  }
+
+  .series-references a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   .section-label {
