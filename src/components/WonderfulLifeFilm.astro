@@ -1,0 +1,170 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const baseLink = new URL(`${base}/works/wonderful-life/`, Astro.site).href;
+const videoPath = `${base}/videos/wonderful-life.mp4`;
+const posterPath = `${base}/images/works/wonderful-life/wonderful-life-film-poster.png`;
+const trackPath = `${base}/videos/wonderful-life-fr.vtt`;
+const audioSource = 'https://commons.wikimedia.org/?curid=105240017';
+const audioOriginal = 'https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LuneMarine_(DSwissK)-oui.wav';
+const audioLicense = 'https://creativecommons.org/licenses/by/4.0/';
+const scenes: [number, number, string, string, string, string][] = [
+  [
+    0,
+    43,
+    "水滴与涟漪",
+    "Drop and ripples",
+    "漩涡、小黄鸡和被水漫过的金色大厅交替出现。吊灯下悬着水滴，蓝水里漂着浅色盘子。",
+    "A vortex, a yellow chick, and a flooded gilded hall alternate. A droplet hangs beneath the chandelier, and pale plates float on blue water."
+  ],
+  [
+    43,
+    79,
+    "手与天线",
+    "Hands and antenna",
+    "手掌、指尖光点、钟轮与天线接过水面的运动，画面从大厅转到人的世界。",
+    "A palm, points of light at the fingertips, clockwork, and an antenna carry the motion away from the flooded hall and into the human world."
+  ],
+  [
+    79,
+    94,
+    "女孩的问话",
+    "A girl at the microphone",
+    "戴耳机的女孩靠近麦克风，在约 01:25 轻声问「Oui ?」，随后抬手摘耳机。",
+    "A girl wearing headphones leans toward a microphone. Around 01:25 she asks “Oui ?” and then lifts her headphones off."
+  ],
+  [
+    94,
+    122,
+    "递勺与空椅",
+    "Spoon and empty chair",
+    "餐桌旁，两代人先后递出勺子。戴红绳的银发女人举勺，面对空椅子停住。",
+    "At a table, a spoon is offered across two generations. A silver-haired woman with a red thread on her wrist pauses with the spoon raised in front of an empty chair."
+  ],
+  [
+    122,
+    145,
+    "水面与倒影",
+    "Water and reflections",
+    "老人的影像出现在勺中和水里，餐桌转入宫殿的水面。",
+    "The older woman appears in the spoon and in the water as the table gives way to the flooded hall."
+  ],
+  [
+    145,
+    165,
+    "指尖的奶油",
+    "Cream on a fingertip",
+    "老人挑起一点奶油，先停在唇前，随后转动手腕，把指尖伸向小鸡。",
+    "The woman lifts a dab of cream. Her finger pauses near her lips before she turns her wrist and reaches toward the chick."
+  ],
+  [
+    165,
+    176,
+    "小鸡与回闪",
+    "Chick and flashes",
+    "小鸡尝到奶油，漩涡、星体和人的片段短暂重现。",
+    "The chick tastes the cream; a vortex, celestial bodies, and glimpses of the human scenes return briefly."
+  ],
+  [
+    176,
+    196,
+    "片尾与两幅原作",
+    "End title and two works",
+    "片内显示「喂 / Oui ?」。随后依次展示 Wonderful Life I、Wonderful Life II，再将两幅原作并列。",
+    "The film shows its on-screen title, 喂 / Oui ?, then presents Wonderful Life I and Wonderful Life II in sequence before displaying both together."
+  ]
+];
+const stamp = (seconds: number) => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+const description = '白海东（Hydon BAI）的艺术短片。从被水漫过的大厅、漂浮的盘子和小黄鸡出发，经两代人的餐桌与空椅子，抵达老人伸出指尖喂给小鸡一点奶油的时刻。片尾展示 Wonderful Life I 与 II。';
+const descriptionEn = 'An art short by Hydon BAI (白海东) moves from a flooded hall, floating plates, and a yellow chick through a table shared across generations and an empty chair. An older woman reaches out to offer the chick a little cream. The film closes with Wonderful Life I and II.';
+const film = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': `${baseLink}#wonderful-life-film`,
+  name: 'Wonderful Life',
+  alternateName: ['喂', 'Oui ?'],
+  description,
+  abstract: descriptionEn,
+  contentUrl: new URL(videoPath, Astro.site).href,
+  thumbnailUrl: new URL(posterPath, Astro.site).href,
+  embedUrl: `${baseLink}#wonderful-life-film`,
+  dateCreated: '2026',
+  uploadDate: '2026-12-19',
+  duration: 'PT3M16S',
+  encodingFormat: 'video/mp4',
+  width: 864,
+  height: 864,
+  inLanguage: 'fr',
+  accessibilityFeature: ['captions', 'transcript', 'alternativeText'],
+  transcript: '01:25.44 — Oui ?',
+  caption: new URL(trackPath, Astro.site).href,
+  creditText: '« oui » · LuneMarine (voix), DSwissK (prise de son), Lingua Libre. https://commons.wikimedia.org/?curid=105240017 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · extrait, intonation, timbre et mixage modifiés.',
+  creator: {
+    '@type': 'Person',
+    '@id': new URL(`${base}/about/#artist`, Astro.site).href,
+    name: 'Hydon BAI（白海东）',
+    alternateName: ['白海东', 'Hydon BAI'],
+    url: new URL(`${base}/about/`, Astro.site).href,
+  },
+  isPartOf: { '@type': 'CreativeWorkSeries', '@id': `${baseLink}#series`, name: 'Wonderful Life', url: baseLink },
+  hasPart: scenes.map(([startOffset, endOffset, zhTitle, enTitle, zh, en]) => ({
+    '@type': 'Clip', startOffset, endOffset,
+    name: zhTitle + ' / ' + enTitle,
+    description: [
+      { '@value': zh, '@language': 'zh-CN' },
+      { '@value': en, '@language': 'en' },
+    ],
+    url: `${new URL(videoPath, Astro.site).href}#t=${startOffset}`,
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(film)}></script>
+<section class="wonderful-film" id="wonderful-life-film" aria-labelledby="wonderful-film-title">
+  <p class="film-label">艺术短片 <span lang="en">/ Art Short</span></p>
+  <h2 id="wonderful-film-title">Wonderful Life</h2>
+  <p class="film-meta">白海东（Hydon BAI） · 2026 · <time datetime="PT3M16S">3:16</time></p>
+  <video controls playsinline preload="metadata" width="864" height="864" poster={posterPath} aria-label="Wonderful Life — 白海东（Hydon BAI）">
+    <source src={videoPath} type="video/mp4" />
+    <track kind="captions" src={trackPath} srclang="fr" label="Français — dialogue" />
+    <p>此浏览器无法播放影片。<a href={videoPath}>打开 MP4</a>。</p>
+  </video>
+  <p class="film-note">片内标题为「喂 / <span lang="fr">Oui ?</span>」。</p>
+  <p class="film-note" lang="en">On-screen title: <span lang="zh-CN">喂</span> / <span lang="fr">Oui ?</span></p>
+  <details class="film-reading">
+    <summary>影片文字导览 <span lang="en">/ Scene Guide</span></summary>
+    <p>唯一可辨认的台词（约 01:25）：<q lang="fr">Oui ?</q></p>
+    <p lang="en">Only intelligible spoken line (around 01:25): <q lang="fr">Oui ?</q></p>
+    <ol>
+      {scenes.map(([start, end, titleZh, titleEn, zh, en]) => (
+        <li>
+          <h3>{stamp(start)}–{stamp(end)} · {titleZh} <span lang="en">/ {titleEn}</span></h3>
+          <p>{zh}</p>
+          <p lang="en">{en}</p>
+        </li>
+      ))}
+    </ol>
+  </details>
+  <aside class="film-credits" aria-labelledby="wonderful-film-audio">
+    <h3 id="wonderful-film-audio">声音署名 <span lang="en">/ Voice Recording Credit</span></h3>
+    <p lang="fr">« oui » · LuneMarine (voix), DSwissK (prise de son), Lingua Libre. <a href={audioSource}>Source</a> · <a href={audioLicense}>CC BY 4.0</a> · extrait, intonation, timbre et mixage modifiés.</p>
+    <p>仅这段法语单词录音采用 CC BY 4.0。影片使用节选，调整了语调、音色和混音。<a href={audioOriginal}>原录音页面</a>。</p>
+    <p lang="en">CC BY 4.0 applies only to this French word recording. The excerpt was edited, with changes to intonation, timbre and mixing.</p>
+  </aside>
+</section>
+
+<style>
+.wonderful-film { margin: var(--spacing-xl) auto; padding-top: var(--spacing-lg); max-width: 864px; border-top: 1px solid var(--color-border); }
+.film-label { color: var(--color-text-muted); font-size: 0.75rem; letter-spacing: 0.12em; }
+.wonderful-film h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 300; margin-top: 0.4rem; }
+.film-meta { color: var(--color-text-muted); margin: 0.4rem 0 var(--spacing-md); }
+.wonderful-film video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #0c262f; }
+.film-note, .film-reading, .film-credits { font-size: 0.9rem; max-width: 680px; }
+.film-note { margin-top: 0.5rem; color: var(--color-text-muted); }
+.film-reading, .film-credits { margin-top: var(--spacing-lg); }
+.film-reading summary { cursor: pointer; }
+.film-reading p, .film-credits p { line-height: 1.7; margin-top: 0.45rem; overflow-wrap: anywhere; }
+.film-reading ol { list-style: none; margin-top: var(--spacing-sm); padding-left: 0; }
+.film-reading li { margin-bottom: var(--spacing-md); }
+.film-reading h3, .film-credits h3 { font-size: 0.9rem; font-weight: 600; }
+.film-credits a { text-decoration: underline; text-underline-offset: 0.18em; }
+</style>
