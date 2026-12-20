@@ -2,10 +2,10 @@
 import Layout from '../layouts/Base.astro';
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const shortZh = "白海东（Hydon BAI）是当代视觉艺术家，自行发展了确定性独幅版画方法，以精细的手工绘制与不可逆的压印创造独一无二的图像，并在油画与雕塑中探索观看、秩序及日常生活中的荒诞。";
-const shortEn = "Hydon BAI (白海东) is a visual artist who developed Deterministic Monotype. His prints, paintings and sculptures explore perception, order and the absurdities of everyday life.";
-const bioZh = "白海东（Hydon BAI）是从事独幅版画、油画及雕塑创作的当代视觉艺术家。他在独幅版画的基础上自行发展出确定性独幅版画（Deterministic Monotype）方法，通过亚克力板刻绘、整体覆墨、手工重建光影与纹理以及不可逆的压印过程，创作具有精细明暗层次的单件纸上作品。他的独幅版画代表系列包括《不在场》和《幻觉的证据》；油画代表系列包括《前往应许之地》《徒花棘》《后神圣时代》和《NOBODY》。他的创作持续关注观看与辨认的关系、人类理解未知事物的方式，以及社会秩序中的控制、失序与荒诞。";
-const bioEn = "Hydon BAI (白海东) is a contemporary visual artist working in monotype, oil painting and sculpture. Building on monotype, he developed his own method, Deterministic Monotype. He draws into an acrylic plate, covers it with ink, reconstructs light, shadow and texture by hand, and makes a single, irreversible impression. The process yields a unique work on paper with finely graded tones. Representative monotype series include Absence and Evidence of the Illusion. His oil painting series include Toward the Promised Land, The Brittle Thorn, Post-Sacred and NOBODY. His work explores the relationship between looking and recognition, how we make sense of the unknown, and the control, disorder and absurdity that shape social life.";
+const shortZh = "白海东（Hydon BAI）以独幅版画、油画及雕塑创作，并自行发展出确定性独幅版画方法。";
+const shortEn = "Hydon BAI (白海东) works in monotype, oil painting and sculpture and developed Deterministic Monotype.";
+const bioZh = "以独幅版画、油画及雕塑为艺术表达的主要方式，白海东在独幅版画的基础上自行发展出确定性独幅版画（Deterministic Monotype）方法，通过亚克力板刻绘、整体覆墨、以精细的手工绘制重建光影与纹理以及不可逆的压印过程，创作具有精细明暗层次的单件纸上作品。他的独幅版画代表系列包括《不在场》和《幻觉的证据》等；油画代表系列包括《前往应许之地》《徒花棘》《后神圣时代》和《NOBODY》等。他的创作持续关注观看与辨认的关系、人类理解未知事物的方式，以及社会秩序中的控制、失序与荒诞。";
+const bioEn = "Monotype, oil painting and sculpture are the principal media of Hydon BAI (白海东). Building on monotype, he developed his own method, Deterministic Monotype. He incises an acrylic plate, coats it with ink, and redraws light, shadow and texture by hand in fine detail. A single, irreversible impression yields a unique work on paper with finely graded tones. Representative monotype series include Absence and Evidence of the Illusion. Representative oil painting series include Toward the Promised Land, The Brittle Thorn, Post-Sacred and NOBODY. His work continues to explore the relationship between looking and recognition, how we make sense of the unknown, and the control, disorder and absurdity of social life.";
 const person = {
   '@type': 'Person',
   name: '白海东',
@@ -41,10 +41,6 @@ const profile = {
   <main class="about-page page-padding">
     <header class="page-header">
       <h1 class="page-title" lang="en">About</h1>
-      <div class="section-body about-intro">
-        <p lang="zh-CN">{shortZh}</p>
-        <p lang="en">{shortEn}</p>
-      </div>
     </header>
 
     <section class="about-section" id="biography">
@@ -143,10 +139,6 @@ const profile = {
 
   .page-header {
     margin-bottom: var(--spacing-xl);
-  }
-
-  .about-intro {
-    margin-top: var(--spacing-md);
   }
 
   .section-heading span + span {
