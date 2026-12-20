@@ -1,47 +1,87 @@
 ---
 import Layout from '../layouts/Base.astro';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shortZh = "白海东（Hydon BAI）是当代视觉艺术家，自行发展了确定性独幅版画方法，以精细的手工绘制与不可逆的压印创造独一无二的图像，并在油画与雕塑中探索观看、秩序及日常生活中的荒诞。";
+const shortEn = "Hydon BAI (白海东) is a visual artist who developed Deterministic Monotype. His prints, paintings and sculptures explore perception, order and the absurdities of everyday life.";
+const bioZh = "白海东（Hydon BAI）是从事独幅版画、油画及雕塑创作的当代视觉艺术家。他在独幅版画的基础上自行发展出确定性独幅版画（Deterministic Monotype）方法，通过亚克力板刻绘、整体覆墨、手工重建光影与纹理以及不可逆的压印过程，创作具有精细明暗层次的单件纸上作品。他的独幅版画代表系列包括《不在场》和《幻觉的证据》；油画代表系列包括《前往应许之地》《徒花棘》《后神圣时代》和《NOBODY》。他的创作持续关注观看与辨认的关系、人类理解未知事物的方式，以及社会秩序中的控制、失序与荒诞。";
+const bioEn = "Hydon BAI (白海东) is a contemporary visual artist working in monotype, oil painting and sculpture. Building on monotype, he developed his own method, Deterministic Monotype. He draws into an acrylic plate, covers it with ink, reconstructs light, shadow and texture by hand, and makes a single, irreversible impression. The process yields a unique work on paper with finely graded tones. Representative monotype series include Absence and Evidence of the Illusion. His oil painting series include Toward the Promised Land, The Brittle Thorn, Post-Sacred and NOBODY. His work explores the relationship between looking and recognition, how we make sense of the unknown, and the control, disorder and absurdity that shape social life.";
+const person = {
+  '@type': 'Person',
+  name: '白海东',
+  alternateName: 'Hydon BAI',
+  url: new URL('/', Astro.site).href,
+  jobTitle: [
+    { '@value': '视觉艺术家', '@language': 'zh-CN' },
+    { '@value': 'Visual artist', '@language': 'en' },
+  ],
+  description: [
+    { '@value': bioZh, '@language': 'zh-CN' },
+    { '@value': bioEn, '@language': 'en' },
+  ],
+  knowsAbout: ['确定性独幅版画', 'Deterministic Monotype', 'Oil painting', 'Sculpture'],
+};
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': pageUrl + '#profile',
+  url: pageUrl,
+  inLanguage: ['zh-CN', 'en'],
+  mainEntity: person,
+};
 ---
 
 <Layout
-  title="About"
-  description="艺术家简介、声明与展览"
+  title="About｜白海东（Hydon BAI）"
+  description={shortZh + ' ' + shortEn}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+  </Fragment>
   <main class="about-page page-padding">
     <header class="page-header">
-      <h1 class="page-title">About</h1>
-      <p>白海东（Hydon BAI）</p>
+      <h1 class="page-title" lang="en">About</h1>
+      <div class="section-body about-intro">
+        <p lang="zh-CN">{shortZh}</p>
+        <p lang="en">{shortEn}</p>
+      </div>
     </header>
 
-    <section class="about-section" id="statement">
-      <h2 class="section-heading" id="artist">Artist Statement</h2>
+    <section class="about-section" id="biography">
+      <h2 class="section-heading"><span lang="en">Biography</span> <span lang="zh-CN">艺术家简介</span></h2>
       <div class="section-body">
-        <p>
-          我的工作围绕一个核心问题展开：在何种条件下，观看可以超越辨认，抵达凝视？
-        </p>
-        <p>
-          无论是肖像画、雕塑还是纸上作品，我不断去除作品中那些容易通向"理解"的线索——面孔、身份、明确的叙事。我的假设是，当这些被移除，观众不再能"认出"画面内容时，他们将被迫进入一种更缓慢、更专注的观看状态。
-        </p>
-        <p>
-          我认为艺术的当代性不在主题或媒材之新，而在它能否创造一种不可被图像检索替代的作品体验。
-        </p>
+        <p lang="zh-CN">{bioZh}</p>
+        <p lang="en">{bioEn}</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="statement">
+      <h2 class="section-heading" id="artist"><span lang="en">Artist Statement</span> <span lang="zh-CN">艺术家自述</span></h2>
+      <div class="section-body" lang="zh-CN">
+        <p>我的工作围绕一个核心问题展开：在何种条件下，观看可以超越辨认，抵达凝视？</p>
+        <p>无论是肖像画、雕塑还是纸上作品，我不断去除作品中那些容易通向"理解"的线索——面孔、身份、明确的叙事。我的假设是，当这些被移除，观众不再能"认出"画面内容时，他们将被迫进入一种更缓慢、更专注的观看状态。</p>
+        <p>我认为艺术的当代性不在主题或媒材之新，而在它能否创造一种不可被图像检索替代的作品体验。</p>
+      </div>
+      <div class="section-body" lang="en">
+        <p>One question lies at the heart of my work: under what conditions can looking move beyond recognition and become a sustained gaze?</p>
+        <p>In portraits, sculpture and works on paper, I keep stripping away the cues that offer a ready route to understanding: faces, identities and clear narratives. My premise is that once those cues are gone and viewers can no longer identify what they see, they are drawn into looking more slowly and attentively.</p>
+        <p>I believe a work's contemporaneity lies less in the novelty of its subject or medium than in its ability to offer an experience that cannot be replaced by an image search.</p>
       </div>
     </section>
 
     <section class="about-section" id="how-he-sees">
-      <h2 class="section-heading">How He Sees</h2>
-      <div class="section-body">
-        <p>
-          他不相信灵感。他相信持续在场。
-        </p>
-        <p>
-          每天早晨进入工作室，咖啡一杯，不做任何预设。画面不是被"想"出来的，是在不断的覆盖和暴露中自己显现的。
-        </p>
-        <p>
-          他的观看方式受到三种训练的影响：艺术史中的形式分析、策展中的空间感知、以及长期素描训练带来的对"结构"的直觉把握。这让他在面对一张空画布时不急于填充，而是先建立结构性的锚点。
-        </p>
+      <h2 class="section-heading"><span lang="en">How He Sees</span> <span lang="zh-CN">他如何观看</span></h2>
+      <div class="section-body" lang="zh-CN">
+        <p>我眼中的世界荒诞又真实，像游戏一样有趣又不可逃避现实的残酷。</p>
+        <p>讽刺中包裹着的是天真，柔软美好里生长着戏虐和愤怒。</p>
+        <p>我们每个人都不得不参与其中，又都试图剥离出来让自己以第三人称注视这个世界。</p>
+      </div>
+      <div class="section-body" lang="en">
+        <p>The world I see is both absurd and real. It can be as much fun as a game, but there is no escaping its cruelty.</p>
+        <p>There is innocence inside the satire. Teasing and anger grow out of tenderness and beauty.</p>
+        <p>All of us have to take part. And all of us try to step outside it and watch the world in the third person.</p>
       </div>
     </section>
-
 
     <section class="about-section" id="education">
       <h2 class="section-heading">Education</h2>
@@ -103,6 +143,18 @@ import Layout from '../layouts/Base.astro';
 
   .page-header {
     margin-bottom: var(--spacing-xl);
+  }
+
+  .about-intro {
+    margin-top: var(--spacing-md);
+  }
+
+  .section-heading span + span {
+    margin-inline-start: 0.7em;
+  }
+
+  .section-body + .section-body {
+    margin-top: var(--spacing-md);
   }
 
   .page-title {
