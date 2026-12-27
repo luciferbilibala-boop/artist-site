@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Base.astro';
+import {paths,artist,absolute,clock,schema,films} from '../../films';
+export function getStaticPaths(){return paths()}
+const {f}=Astro.props;
+const next=films[(films.findIndex(item=>item.slug===f.slug)+1)%films.length];
+const parts = (line:string) => line.replaceAll('*','').split(/(\[[^\]]+\]\(https:[^)]+\))/g).map(s=>s.match(/^\[(.+)\]\((https:.+)\)$/) || [s]);
+---
+<Layout title={f.name+' · Films | '+artist} description={f.summary} ogImage={f.poster} video={f.video}>
+  <Fragment slot="head">
+    <meta property="og:video" content={absolute(f.video)}/>
+    <meta property="og:video:type" content="video/mp4"/>
+    <link rel="alternate" type="application/json" href={f.archive}/>
+    <script type="application/ld+json" set:html={JSON.stringify(schema(f)).replaceAll('<','\\u003c')} />
+  </Fragment>
+  <main class="container page-padding">
+    <a href="/films/" class="label">← Films　艺术短片</a>
+    <header><h1>{f.name}</h1><small>{artist}　 {f.year}　 <time datetime={f.duration}>{clock(f.seconds)}</time></small></header>
+    <video id="film" controls playsinline preload="metadata" poster={f.poster} src={f.video} aria-label={f.name}>
+      {f.tracks.map(t=><track kind="subtitles" srclang={t.lang} label={t.lang==='en'?'English':'中文'} src={t.src}/>)}
+      <a href={f.video}>播放影片 / Open film</a>
+    </video>
+    <div class="legend"><a href={f.credit?"#original":f.original}>原作 / Works　{f.work} ↗</a>
+      {f.inner&&<span>片内题名 / On screen　{f.inner}</span>}</div>
+    <section><h2>影片简介 <i>Synopsis</i></h2><div><p class="title-note">{f.titleNote}</p><p>{f.summary}</p><p lang="en">{f.en}</p></div></section>
+    <section><h2>发布原文 <i>Film text</i></h2><article>
+      <h3>{f.heading}</h3>
+      {f.body.map(block=><p>{block.split('\n').map((line,i)=><Fragment>{i>0&&<br/>}{parts(line).map(([s,label,url])=>url?<a href={url}>{label}</a>:s)}</Fragment>)}</p>)}
+    </article></section>
+    <section><h2>正文英译 <i>English translation</i></h2>
+      <article>{f.translation.map(paragraph=><p lang="en">{paragraph}</p>)}</article>
+    </section>
+    {f.credit&&<section id="original"><h2>原作与声音 <i>Artwork & sound</i></h2><div><p>{f.credit}</p></div></section>}
+    <section><h2>画面记录 <i>Scene guide</i></h2><div>
+      {f.scenes.map(([a,b,z,e])=><div class="scene"><small>{clock(a)} – {clock(b)}</small><p>{z}</p><p lang="en">{e}</p></div>)}
+    </div></section>
+    <section><h2>台词与字幕 <i>Transcript</i></h2><div>
+      <p>{f.note}</p>
+      {f.cues.map(([a,b,z,e,spoken])=><div class="cue"><small>{clock(a)} – {clock(b)}</small><div>{spoken&&<q lang="fr">{spoken}</q>}<p>{z}</p><p lang="en">{e}</p></div></div>)}
+    </div></section>
+    <section><h2>创作阐释 <i>Interpretation</i></h2><div><p>{f.reading}</p><p lang="en">{f.interpretation}</p></div></section>
+    <div class="legend"><a href={f.archive}>文字档案 / Film record ↗ JSON</a>{f.uploadDate&&<span>官网上线 / Online　{f.uploadDate}</span>}</div>
+    <a class="next" href={next.watch}>下一部 / Next　 {next.name} →</a>
+  </main>
+</Layout>
+<style>
+  main{max-width:1110px;overflow-wrap:anywhere}
+  #original{scroll-margin-top:95px}.title-note{margin-bottom:16px;font:italic 19px/1.5 Georgia,var(--font-serif)}
+  header,.legend{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  header{margin:16px 0 28px}
+  h1{font:400 clamp(28px,4vw,46px) var(--font-serif)}
+  video{display:block;width:auto;height:auto;max-width:100%;max-height:68svh;background:#111;margin:auto}
+  .label,small,.legend,i{font:400 12px/1.6 var(--font-sans);letter-spacing:.06em;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+  .legend{margin:20px 0 64px}
+  .legend a,article a{text-decoration:underline;text-underline-offset:4px}
+  section{display:grid;grid-template-columns:1fr 3fr;gap:28px;border-top:1px solid var(--color-border);padding:36px 0 64px}
+  section> :last-child{max-width:680px}
+  h2{font-size:16px}i{display:block;margin-top:6px}
+  h3,.next{font:400 24px/1.5 var(--font-serif);margin-bottom:24px}
+  p{color:#262626;line-height:1.95}
+  article p{margin-bottom:1.5em}
+  p[lang=en]{font-size:15px;color:#646464;margin-top:6px;line-height:1.65}
+  .scene+.scene{margin-top:26px}
+  .cue{display:grid;grid-template-columns:180px 1fr;margin-top:22px}
+  .cue small{padding-top:6px}
+  .next{display:block;text-align:right;border-top:1px solid var(--color-border);padding-top:32px}
+  @media(max-width:760px){main{padding:100px 18px 80px}section,.cue{display:block}h2{margin-bottom:24px}i{display:inline;margin-left:10px}.legend{margin-bottom:36px}section{padding:24px 0 40px}.next{font-size:19px}}
+</style>

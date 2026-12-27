@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/Base.astro';
+import {films,artist,clock} from '../../films';
+---
+<Layout title={'Films · 艺术短片 | '+artist} description="白海东作品衍生艺术短片、原作与双语文字档案。Art shorts by Hydon BAI, with original works and bilingual film records." ogImage={films[0].poster}>
+  <link slot="head" rel="alternate" type="application/json" href="/films/index.json" />
+  <main class="container page-padding">
+    <header><h1>Films <span>艺术短片</span></h1><small>{artist}</small></header>
+    <div class="shelf">
+      {films.map(f=><a href={f.watch}>
+        <img loading={f.slug===films[0].slug?"eager":"lazy"} src={f.poster} alt={f.name+' · 影片海报 / Film poster'} />
+        <div><h2>{f.name}</h2><small>{f.year}　 {clock(f.seconds).split('.')[0]}</small></div>
+        <p>{f.work}</p>
+      </a>)}
+    </div>
+    <a class="record" href="/films/index.json">影片索引　Film index ↗ JSON</a>
+  </main>
+</Layout>
+<style>
+  header,.shelf div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  header{margin-bottom:clamp(28px,5vw,64px)}
+  span{font:400 18px var(--font-serif);letter-spacing:.18em;margin-left:14px}
+  .shelf{display:grid;grid-template-columns:9fr 16fr;gap:60px 3%}
+  .shelf a{display:block;min-width:0}
+  .shelf a:last-child:nth-child(odd){grid-column:1/-1;width:34.92%}
+  img{width:100%}
+  .shelf div{margin-top:18px}
+  h2{font:400 clamp(20px,2vw,26px) var(--font-serif);letter-spacing:.04em}
+  p,small,.record{font-size:12px;color:var(--color-text-muted);letter-spacing:.05em}
+  p{margin-top:6px}
+  small{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .record{display:block;margin-top:68px;border-top:1px solid var(--color-border);padding-top:24px}
+  @media(max-width:900px){main{padding:106px 18px 80px}.shelf{display:flex;flex-direction:column;gap:42px}.shelf a:last-child:nth-child(odd){width:100%}.shelf a:first-child{width:min(100%,500px)}header small{display:none}}
+</style>

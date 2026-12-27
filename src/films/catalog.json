@@ -1,0 +1,580 @@
+[
+  {
+    "name": "时间的香水",
+    "heading": "时间的香水｜The Perfume of Time",
+    "titleNote": "The Perfume of Time",
+    "work": "时间的香水 / The Perfume of Time I–IV",
+    "seconds": 66,
+    "summary": "一束光从绿底的白花移到切开的桃子，再滑过一盘橙色果实。水漫过桌面，一朵花在圆形的光影里重现。",
+    "en": "Light moves from white blossoms against green to a split peach and a plate of orange fruit. Water spreads across the table. A flower reappears inside a circle of light.",
+    "reading": "四幅画给时间留下四种颜色。到最后，能让人认出旧日的，或许只剩一缕熟悉的气味。",
+    "interpretation": "Four paintings give time four colours. By the end, a familiar scent may be all that lets us recognise a moment we have lost.",
+    "note": "无对白、无旁白。以下为片名与展签摘录，中文为译文。 / No dialogue or narration. Selected title and artwork captions, with Chinese translations.",
+    "body": [
+      "我们总以为能留住的，是某一个具体的时刻。",
+      "窗边刚切开的酸甜，午后发烫的坦白，餐桌边迟迟不肯撤走的默契。",
+      "可时间从来不是一只替人保管标本的匣子，它更像潮水——先漫过棱角，再把滚烫洗成微凉，最后连桌面都托起一层薄亮的水膜。",
+      "你伸手去接那份旧日的体温，指尖刚触到边缘，光影便散成细碎的圆圈。",
+      "没有骤雨，也没有告别词。",
+      "只是在某个恍惚的瞬间，你忽然明白，真正让人动容的，从来不是把四季锁在原地，而是当一切都失去重量之后，你依然可以辨认出那个熟悉的气味。",
+      "像时间的香水，在恍惚里散开……",
+      "《时间的香水》｜白海东（Hydon BAI）同名油画系列衍生艺术短片，2026。\n原作：The Perfume of Time I–IV，油画，2026，每幅 20 × 20 cm。"
+    ],
+    "credit": "四幅油画，每幅 20 × 20 cm，2026。原创器乐由 Sound 生成，配以水声剪辑。 / Four oil paintings, 20 × 20 cm each, 2026. Original instrumental music generated with Sound, edited with water sounds.",
+    "scenes": [
+      [
+        0,
+        10,
+        "光斑扫过绿色背景中的白花，画面拉开，露出柠檬、花和器皿。",
+        "Light passes over white flowers against green. The view widens to reveal lemons, flowers and a vessel."
+      ],
+      [
+        10,
+        18,
+        "桃子切面的果核与黄橙色果肉在斜光中变亮。",
+        "Slanting light illuminates the stone and flesh of a cut peach."
+      ],
+      [
+        18,
+        26,
+        "盘中果实由亮转暗，蓝色阴影移过桌面。",
+        "The fruit on a plate darkens as a blue shadow crosses the table."
+      ],
+      [
+        26,
+        39.32,
+        "深色果实与绿叶浮现在蓝色水光里。圆形折射中出现白花。",
+        "Dark fruit and green leaves appear in blue, watery light. Refraction reveals a white flower."
+      ],
+      [
+        39.32,
+        44,
+        "英文片名在静物上方淡入。",
+        "The English title fades in over the still life."
+      ],
+      [
+        44,
+        60,
+        "四幅原画按 I 至 IV 的顺序各展示四秒。",
+        "Each painting appears for four seconds, from I to IV."
+      ],
+      [
+        60,
+        66,
+        "四幅画以两行两列并置。",
+        "The four paintings appear together in a two-by-two arrangement."
+      ]
+    ],
+    "cues": [
+      [
+        39.32,
+        44,
+        "时间的香水",
+        "The Perfume of Time"
+      ],
+      [
+        44,
+        48,
+        "时间的香水 I",
+        "The Perfume of Time I"
+      ],
+      [
+        48,
+        52,
+        "时间的香水 II",
+        "The Perfume of Time II"
+      ],
+      [
+        52,
+        56,
+        "时间的香水 III",
+        "The Perfume of Time III"
+      ],
+      [
+        56,
+        60,
+        "时间的香水 IV",
+        "The Perfume of Time IV"
+      ],
+      [
+        60,
+        66,
+        "白海东 · 油画 · 2026",
+        "Hydon BAI · Oil paintings · 2026"
+      ]
+    ],
+    "slug": "the-perfume-of-time",
+    "year": 2026,
+    "inner": "",
+    "original": "/films/the-perfume-of-time/#original",
+    "poster": "/images/films/the-perfume-of-time.png",
+    "video": "/videos/the-perfume-of-time.mp4",
+    "translation": [
+      "We always think we can hold on to a particular moment.",
+      "The sweet tang of fruit freshly cut by the window. A confession still hot in the afternoon sun. The quiet understanding that lingers at the table long after the meal.",
+      "Time was never a box for keeping specimens. It moves more like the tide. First it washes over the edges, then it cools what was once too hot to touch. At last, even the tabletop floats beneath a thin, bright film of water.",
+      "You reach for the warmth of a body you once knew. Your fingertips barely graze its edge before the light breaks into little rings.",
+      "No sudden downpour. No words of farewell.",
+      "Then, in a moment of reverie, you understand what moves you. You could never hold the four seasons still. Yet when everything has lost its weight, you can still recognise that familiar scent.",
+      "Like the perfume of time, dispersing in a daydream…"
+    ],
+    "uploadDate": "2026-12-28"
+  },
+  {
+    "slug": "you-have-not-arrived-god-is-not-born",
+    "name": "你未至，神未生",
+    "heading": "你未至，神未生",
+    "inner": "",
+    "work": "后神圣时代 / Post-Sacred",
+    "year": 2026,
+    "uploadDate": "2026-12-18",
+    "seconds": 290.125,
+    "original": "/works/post-sacred/",
+    "poster": "/images/works/post-sacred/you-have-not-arrived-god-is-not-born-poster.jpg",
+    "video": "/videos/you-have-not-arrived-god-is-not-born.mp4",
+    "summary": "一个由人类维持的神，在从未索取的来访者缺席后，第一次向她祈祷。",
+    "en": "Four oil paintings follow a body from a glass tank to a place of worship. When its caretaker stops coming, the deity prays to her for the first time.",
+    "reading": "两次回敲让祈祷的方向倒转。神也依赖那个从不向它索求的人。",
+    "interpretation": "Two answering knocks reverse the direction of prayer. The deity depends on the one person who never asked it for anything.",
+    "scenes": [
+      [
+        0,
+        43,
+        "玻璃水箱里，鱼绕过无头骨架。字幕讲述她每次先敲两下，再来换水。",
+        "Fish pass a headless skeleton in a glass tank. The captions recall two knocks and a daily change of water."
+      ],
+      [
+        43,
+        79,
+        "水箱变成花盆。骨骼与花得到浇灌，身体有了头，双手却消失了。",
+        "The tank becomes a flowerpot. As the skeleton and flowers are watered, the body gains a head and loses its hands."
+      ],
+      [
+        79,
+        126,
+        "管路和输液装置接入身体，照料者为它造出机械手。",
+        "Tubing and a drip sustain the body. Its caretaker makes it a mechanical hand."
+      ],
+      [
+        126,
+        162,
+        "人们前来膜拜。字幕中有人为父亲请求多活一天。",
+        "Worshippers arrive. A caption asks for one more day of life for a father."
+      ],
+      [
+        162,
+        216,
+        "机械手向玻璃外回敲两次。字幕写下第一次向她祈祷的时刻。",
+        "The mechanical hand knocks twice in reply. The captions recount a first prayer to her."
+      ],
+      [
+        216,
+        290.125,
+        "片名之后，四幅原画从局部回到全貌，最后并列出现。",
+        "After the title, details give way to four complete paintings, finally shown together."
+      ]
+    ],
+    "cues": [
+      [
+        10.125,
+        15.042,
+        "她每次来，都先敲两下。",
+        "She always knocked twice."
+      ],
+      [
+        24.0,
+        30.042,
+        "我还没有眼睛，鱼就认得她了。",
+        "The fish knew her before I had eyes."
+      ],
+      [
+        37.083,
+        42.75,
+        "那时候，她每天来换水。",
+        "She came every day to change the water."
+      ],
+      [
+        61.583,
+        65.75,
+        "后来，她给我浇水。",
+        "Later, she watered me."
+      ],
+      [
+        69.292,
+        73.75,
+        "等我终于看得见她，",
+        "By the time I could see her,"
+      ],
+      [
+        73.833,
+        78.917,
+        "我的手却不见了。",
+        "my hands were gone."
+      ],
+      [
+        115.917,
+        121.542,
+        "她给我做了一只手。",
+        "She made me a hand."
+      ],
+      [
+        126.542,
+        132.25,
+        "后来，人们开始来拜我。",
+        "Then people came to worship me."
+      ],
+      [
+        141.333,
+        146.75,
+        "他们的愿望都很相像。",
+        "Their prayers were much alike."
+      ],
+      [
+        149.125,
+        155.708,
+        "“求您，让我父亲再活一天。”",
+        "“Please, let my father live one more day.”"
+      ],
+      [
+        157.0,
+        162.083,
+        "只有她，从没向我求过什么。",
+        "She alone had never asked me for anything."
+      ],
+      [
+        200.833,
+        206.583,
+        "那是我第一次向她祈祷。",
+        "That was the first time I prayed to her."
+      ]
+    ],
+    "note": "片中双语文字，按原字幕记录。 / On-screen text from the bilingual subtitle track.",
+    "body": [
+      "里尔克曾质疑过神明离开人之后是否还能自足；而在“后神圣时代”，被膜拜的偶像本身，也不过是借着系统与看护勉强运转的脆弱造物。「神性」是众人仰望时投射出的绝对高度，亦是剥去光环后、不敢面对明天的那一点依赖。现代人习惯把祈祷变成一场等价交换——求结果、求延寿、求一个不容置疑的回应；反倒是那个从不索取、只是日复一日走近的身影，让“被需要”本身变成了比奇迹更沉重的事。",
+      "“She alone had never asked me for anything.”",
+      "作品信息｜Artwork & Film\n艺术短片：《你未至，神未生》，2026。\n原作：白海东（Hydon BAI）《后神圣时代》（*Post-Sacred*）系列，均为 2025 年布面油画。\n• 《标本》*Specimen*，40 × 60 cm\n• 《种子》*Seed*，50 × 60 cm\n• 《人工觉悟》*Artificial Enlightenment*，50 × 70 cm\n• 《新神》*The New Idol*，50 × 50 cm",
+      "创作参照｜Creative References\n• 《杂阿含经》卷十二：「此有故彼有，此起故彼起。」\n• 莱纳·马利亚·里尔克（Rainer Maria Rilke），《时祷书》（*Das Stunden-Buch*）。",
+      "音乐与制作｜Music & Production Credits\n• 音乐与音效：本片原创配乐及合成音效。弦乐与竖琴采样来自 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)（Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell；采样编辑 Elan Hickler / Soundemote），[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。\n• 影像制作：分层 SVG 与代码驱动动画，使用 OpenAI Codex 辅助制作。"
+    ],
+    "titleNote": "英文释义 / English gloss · Before You Came, God Was Not Yet Born",
+    "translation": [
+      "Rilke once wondered whether God could still be sufficient unto himself without us. In the post-sacred age, the very idol we worship is a fragile creation, kept running by systems and care. Divinity is the absolute height we project onto the figure we look up to. Strip away the halo and it is also that small dependence, that fear of facing tomorrow. We have grown used to turning prayer into a transaction. We ask for results, for a longer life, for an answer beyond doubt. Yet the figure who asks for nothing and simply draws near, day after day, makes the very fact of being needed weigh more heavily than a miracle.",
+      "“She alone had never asked me for anything.”"
+    ]
+  },
+  {
+    "slug": "wonderful-life",
+    "name": "Wonderful Life",
+    "heading": "喂，你好吗？我很好。",
+    "inner": "喂 / Oui ?",
+    "work": "Wonderful Life I & II",
+    "year": 2026,
+    "uploadDate": "2026-12-19",
+    "seconds": 196,
+    "original": "/works/wonderful-life/",
+    "poster": "/images/works/wonderful-life/wonderful-life-film-poster.png",
+    "video": "/videos/wonderful-life.mp4",
+    "summary": "白海东（Hydon BAI）的艺术短片。从被水漫过的大厅、漂浮的盘子和小黄鸡出发，经两代人的餐桌与空椅子，抵达老人伸出指尖喂给小鸡一点奶油的时刻。片尾展示 Wonderful Life I 与 II。",
+    "en": "An art short by Hydon BAI (白海东) moves from a flooded hall, floating plates, and a yellow chick through a table shared across generations and an empty chair. An older woman reaches out to offer the chick a little cream. The film closes with Wonderful Life I and II.",
+    "reading": "如果生命史可以重来，人类还会出现吗？影片把这个问题留在老人递给小鸡的一点奶油里。",
+    "interpretation": "If life could begin again, would humans appear? The film leaves the question in a small gesture, a fingertip offering cream to a chick.",
+    "scenes": [
+      [
+        0,
+        43,
+        "漩涡、小黄鸡和被水漫过的金色大厅交替出现。吊灯下悬着水滴，蓝水里漂着浅色盘子。",
+        "A vortex, a yellow chick, and a flooded gilded hall alternate. A droplet hangs beneath the chandelier, and pale plates float on blue water."
+      ],
+      [
+        43,
+        79,
+        "手掌、指尖光点、钟轮与天线接过水面的运动，画面从大厅转到人的世界。",
+        "A palm, points of light at the fingertips, clockwork, and an antenna carry the motion away from the flooded hall and into the human world."
+      ],
+      [
+        79,
+        94,
+        "戴耳机的女孩靠近麦克风，在约 01:25 轻声问「Oui ?」，随后抬手摘耳机。",
+        "A girl wearing headphones leans toward a microphone. Around 01:25 she asks “Oui ?” and then lifts her headphones off."
+      ],
+      [
+        94,
+        122,
+        "餐桌旁，两代人先后递出勺子。戴红绳的银发女人举勺，面对空椅子停住。",
+        "At a table, a spoon is offered across two generations. A silver-haired woman with a red thread on her wrist pauses with the spoon raised in front of an empty chair."
+      ],
+      [
+        122,
+        145,
+        "老人的影像出现在勺中和水里，餐桌转入宫殿的水面。",
+        "The older woman appears in the spoon and in the water as the table gives way to the flooded hall."
+      ],
+      [
+        145,
+        165,
+        "老人挑起一点奶油，先停在唇前，随后转动手腕，把指尖伸向小鸡。",
+        "The woman lifts a dab of cream. Her finger pauses near her lips before she turns her wrist and reaches toward the chick."
+      ],
+      [
+        165,
+        176,
+        "小鸡尝到奶油，漩涡、星体和人的片段短暂重现。",
+        "The chick tastes the cream; a vortex, celestial bodies, and glimpses of the human scenes return briefly."
+      ],
+      [
+        176,
+        196,
+        "片内显示「喂 / Oui ?」。随后依次展示 Wonderful Life I、Wonderful Life II，再将两幅原作并列。",
+        "The film shows its on-screen title, 喂 / Oui ?, then presents Wonderful Life I and Wonderful Life II in sequence before displaying both together."
+      ]
+    ],
+    "cues": [
+      [
+        85.44,
+        86.5,
+        "喂？",
+        "Hello?",
+        "Oui ?"
+      ]
+    ],
+    "note": "唯一可辨台词为法语「Oui ?」。中英为译文。 / The only intelligible line is in French. Chinese and English are translations.",
+    "body": [
+      "我们总以为自己是一切故事的结局，可宇宙从来没有签收过这份自恋。",
+      "斯宾诺莎说，自然从不替自己设下目的。古尔德想过，倘若把生命史倒回寒武纪重放，人类也许根本不会出现。我们总觉得，没有人的世界仿佛少了点什么。可要是从来没有过人，又有谁会觉得少了什么？",
+      "有人类出现的世界和完全没有人类的世界，哪一种也不比另一种更有资格发生。可人还是会朝没有回音的地方问一句「喂，你好吗」",
+      "从第一颗星星亮起到最后一颗星星熄灭，没有哪颗星是为谁而亮的。可在这个不会重来的宇宙里，一口奶油清甜的当下可能就是全部。",
+      "《Wonderful Life》｜白海东（Hydon BAI）同名作品系列衍生艺术短片，2026。",
+      "参考阅读｜斯宾诺莎《伦理学》第一部附录；斯蒂芬·杰伊·古尔德《奇妙的生命》。",
+      "声音署名 / Voice recording\n« oui » · LuneMarine (voix), DSwissK (prise de son), Lingua Libre. [Source](https://commons.wikimedia.org/?curid=105240017) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · extrait, intonation, timbre et mixage modifiés.\n仅这段法语单词录音采用 CC BY 4.0。影片使用节选，调整了语调、音色和混音。",
+      "音乐与制作 / Music & production\n原创配乐、水声与生活拟音。弦乐与竖琴采样来自 [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/)（Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell，采样编辑 Elan Hickler / Soundemote），[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。影像制作使用 ChatGPT 与 Codex 辅助。"
+    ],
+    "titleNote": "同名作品 / Wonderful Life I & II",
+    "translation": [
+      "Hello, how are you? I’m well.",
+      "We keep thinking we are the ending to every story. The universe has never signed for that little parcel of self-love.",
+      "Spinoza wrote that nature sets itself no ends. Stephen Jay Gould imagined rewinding the history of life to the Cambrian and playing it again. Humans might never appear. We feel that a world without us would somehow lack something. But if there had never been people, who would feel that absence?",
+      "A world with humans has no greater claim to existence than one without them. Still, we call into the silence. “Hello, how are you?”",
+      "From the first star to light up to the last one to go dark, no star has ever shone for anyone in particular. And yet, in a universe that will never happen twice, the fleeting sweetness of a mouthful of cream may be everything."
+    ]
+  },
+  {
+    "slug": "all-within-the-light-cone-is-fate",
+    "name": "光锥之内皆命运",
+    "heading": "光锥之内皆命运",
+    "inner": "星图 / In Our Image",
+    "work": "幻觉的证据 / Evidence of the Illusion",
+    "year": 2026,
+    "uploadDate": "2026-12-18",
+    "seconds": 183,
+    "original": "/works/evidence-of-the-illusion/",
+    "poster": "/images/works/evidence-of-the-illusion/all-within-the-light-cone-is-fate-poster.jpg",
+    "video": "/videos/light-cone-marked.mp4",
+    "summary": "白海东以《幻觉的证据》独幅版画构成一部关于光行时、文明误读与有限视界的艺术短片：观察者把来自遥远过去的一点微光连成星图，并相信自己已经读懂了一切。",
+    "en": "Two observers connect points of light and discard one star. A million light-years away, an observatory collapses. Eight monotypes appear in the closing credits.",
+    "reading": "影片将“观察者看见的过去”与“遥远地点正在发生的现在”并置。观察并不等于占有全貌：连接星光、命名和排除异常点，既是理解未知的方式，也会把观察者自身的尺度投射到他者之上。",
+    "interpretation": "The film sets the past seen by the observers beside the present unfolding at the distant site. Observation is not possession of the whole: connecting stars, naming patterns, and excluding anomalies can make the unknown intelligible while projecting the observer’s own measure onto another world.",
+    "scenes": [
+      [
+        0,
+        27,
+        "鸟、十字形结构与纸面墨痕从原作中进入运动；持灯者抵达陌生的观星台。",
+        "A bird, a cross-like structure, and ink textures move out of the original print as a lamp-bearer arrives at an unfamiliar observatory."
+      ],
+      [
+        27,
+        114,
+        "两位观察者以虚构语言交谈，画面以中英双语字幕标示对话；触腕与吸盘在星光和器械之间显现。",
+        "Two observers speak in a fictional language, captioned in Chinese and English, while tentacles and suckers emerge among starlight and instruments."
+      ],
+      [
+        114,
+        138.5,
+        "观察者逐颗连接星光，并明确排除其中一颗：“这一颗不算。 / That one doesn’t count.”",
+        "The observer joins stars one by one and explicitly excludes one of them: “That one doesn’t count.”"
+      ],
+      [
+        138.5,
+        156.75,
+        "字幕说明观星台与观察者相隔约一百万光年；观察者接收到的是光出发时的景象。",
+        "The captions place the observatory roughly one million light-years away; the observers receive the scene as it was when the light departed."
+      ],
+      [
+        156.75,
+        166,
+        "同一机位切到观星台当地的今天：灯光熄灭，塔群和圆环结构崩塌，残城逐渐退入深空。",
+        "The same viewpoint cuts to the observatory’s present day: lights fail, towers and rings collapse, and the ruined city recedes into deep space."
+      ],
+      [
+        166,
+        183,
+        "片尾以三页呈现白海东《幻觉的证据》系列中的八件独幅版画。",
+        "The end credits present eight monotypes from Hydon BAI（白海东）’s Evidence of the Illusion across three pages."
+      ]
+    ],
+    "cues": [
+      [
+        31.25,
+        34.25,
+        "他们用光画的是谁？",
+        "Who did they draw in light?"
+      ],
+      [
+        35.125,
+        36.75,
+        "我们。",
+        "Us."
+      ],
+      [
+        47.5,
+        50.25,
+        "那这一颗呢？",
+        "What about that one?"
+      ],
+      [
+        119.375,
+        121.875,
+        "这一颗不算。",
+        "That one doesn’t count."
+      ],
+      [
+        133.375,
+        135.875,
+        "真像我们。",
+        "It does look like us."
+      ],
+      [
+        138.5,
+        142.875,
+        "这座观星台离我们一百万光年。",
+        "This observatory is a million light-years away."
+      ],
+      [
+        143.375,
+        148.75,
+        "我们今天看到的，是一百万年前的他们。",
+        "We see them today as they were a million years ago."
+      ],
+      [
+        149.5,
+        153.375,
+        "在这束光飞向我们的百万年间……",
+        "During the light’s million-year journey to us…"
+      ],
+      [
+        156.75,
+        159.625,
+        "克苏鲁观星台　·　当地的今天",
+        "Cthulhu Observatory · Present day"
+      ],
+      [
+        160.125,
+        165,
+        "此刻离开废墟的光，还要一百万年才能抵达我们。",
+        "Light leaving the ruins now will take another million years to reach us."
+      ]
+    ],
+    "note": "虚构语言对白及说明按画面中英字幕转录，时间为近似值。原语音标待补。 / On-screen translations and intertitles, with approximate timing. Phonetic transcription of the fictional speech is unavailable.",
+    "body": [
+      "我们总习惯站在时间的下游，用当下的刻度去丈量那些早已沉入星海的废墟。",
+      "镜头掠过那颗静默星球上的残垣时，审视者往往带着某种隐秘的优越感——因为我们还活着，呼吸着，拥有更锋利的工具，便理所当然地将自己视作演化长河的终点，把前人的辉煌看作一场尚未成熟的演习。可真正令人震颤的，从来不是废墟的荒凉，而是当你拨开尘埃，看见那张凝固在石壁上的面孔时，竟在眉眼之间认出了自己的轮廓。相同的骨骼比例，相似的悲欢神情，甚至连望向星空时的微仰角度都如出一辙。原来我们并非更高等的造物，只是站在同一条窄道上的后来者，用自己的偏见，把镜子里的倒影误读成了他者。",
+      "在我们的叙事里，一个文明的倾覆是天崩地裂的史诗，是无数个夜晚的哀歌与灰烬。一个文明的倾覆，是语言失去最后一个懂得它的人，是无数人以为还会到来的明天。",
+      "可把镜头拉远，拉到足以容纳光年的黑暗里，那场惊心动魄的毁灭，不过是深空尽头一次微弱的闪烁。它甚至来不及惊动邻近的星云，便已归于沉寂，像一粒尘埃落进无风的深海。",
+      "可夜空总有星光在闪烁，下一颗星光也会如此，把那一点微光连进自己的星图，然后相信，已经读懂了这里的一切。",
+      "关于「光锥」： 由于光速有限，从一个事件出发的光，以及恰好能抵达这个事件的光，在时空图上勾出两个锥面。它们划定了哪些事件可能与它发生因果联系。落在光锥之外的事件，无法与这个事件直接交换信息。我们此刻看见的每一缕星光，其实都是宇宙寄来的旧信。信上写的是光出发时的样子，而我们有时会把这片有限的视界，误认作宇宙的全貌。",
+      "影片与声音来源\n- 原作｜影片《星图 / In Our Image》取材自白海东（Hydon BAI）的独幅版画系列《幻觉的证据》，片尾呈现《吊灯》《过了桥才看得见的路标》等八件原作。\n- 座头鲸录音｜美国国家公园管理局（NPS）[冰川湾国家公园与保护区声音档案](https://www.nps.gov/glba/learn/nature/soundclips.htm)\n- 配乐｜为本片编写的室内乐及观星台毁坏段新编乐段。弦乐与竖琴采样来自 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)（Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell；采样编辑 Elan Hickler / Soundemote，[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)）。部分旋律和低音写法参考巴赫《G弦上的咏叹调》，未使用该曲录音。\n- 吟唱与呼吸采样｜取自 Julia Wilkins、Prem Seetharaman、Alison Wahl、Bryan Pardo 的 [VocalSet: A Singing Voice Dataset v1.2](https://doi.org/10.5281/zenodo.1442513)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。采样经过剪辑、变调、重排、叠录和混响处理。片中虚构语言对白使用 [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) 本地合成。"
+    ],
+    "titleNote": "英文释义 / English gloss · All Within the Light Cone Is Fate",
+    "translation": [
+      "We stand downstream in time, measuring ruins long since swallowed by a sea of stars with the scales of the present.",
+      "As the camera passes over the remains of a silent planet, the observer feels a secret superiority. We are alive. We breathe. We have sharper tools. We take ourselves for the culmination of evolution and treat the splendour of those who came before us as an early rehearsal. The shock comes when you brush away the dust and recognise your own features in a face fixed in stone. The same proportions of bone, the same traces of joy and grief, even the same slight upward tilt of the head to look at the stars. We are simply latecomers on the same narrow path, mistaking our reflection for a stranger.",
+      "In the stories we tell, the fall of a civilisation is an epic of earth and sky torn apart, the dirges and ashes of countless nights. It is a language losing the last person who understands it. It is the tomorrow so many people believed would come.",
+      "Pull back into a darkness wide enough to hold light-years and all that devastation becomes a faint flicker at the far end of space. It falls silent before the nearest nebula can stir, like a speck of dust sinking into a windless sea.",
+      "Yet there is always a star blinking in the night. The next one, too, will draw that glimmer into its own star chart and believe it has understood everything here.",
+      "Light travels at a finite speed. In a spacetime diagram, the light that leaves an event and the light that can just reach it trace two cones. Together they mark the limits of causal contact. An event outside the light cone cannot exchange information directly with the event at its tip. Every ray of starlight we see is an old letter from the universe. It shows us how things looked when the light set out. Sometimes we mistake that limited view for the whole universe."
+    ]
+  },
+  {
+    "name": "洄",
+    "heading": "你梦见他梦见你",
+    "titleNote": "拼音 / Pinyin · Huí",
+    "work": "洄 / Huí",
+    "seconds": 40,
+    "summary": "一条红色的鱼从人脸前游过。鱼眼与人眼在画面里交叠，镜头退远，鱼回到了画中人的额头。",
+    "en": "A red fish crosses a face. Its eye meets the human eye. As the view pulls back, the fish settles across the forehead of the painted figure.",
+    "reading": "人看着鱼，也可能正在鱼的梦里。影片借庄周梦蝶与卡罗尔的镜中世界，让观看者和被观看者交换位置。",
+    "interpretation": "The person watching the fish might be part of its dream. Drawing on Zhuangzi’s butterfly dream and Lewis Carroll’s looking-glass world, the film lets observer and observed exchange places.",
+    "note": "无对白、无旁白。英文为画面原文，中文为译文。 / No spoken dialogue or narration. English text appears on screen, with Chinese translation supplied here.",
+    "body": [
+      "很多时候，醒来并不能给出答案。两个平行世界碰面的瞬间，观察者与被观察者的位置，本就是可以调换的。\n只是我们太习惯把自己当成清醒的旁观者。站在画前，站在岸边，仿佛只要睁着眼睛，世界的解释权就在自己手里。",
+      "可《庄子》没解决谁梦见了谁，《爱丽丝镜中奇遇》也留下那句反问：“He was part of my dream, of course—but then I was part of his dream, too!”\n「洄」是《诗经》里逆流追寻的执拗，亦是“回旋”带来的那一点失控感。现代人总在单向地向前赶路、急着给万物下定论；而艺术恰恰允许你逆流停顿，把确定性交出去——保留所有可能，不替任何人选答案，本身就是一种温柔的自由。",
+      "放下“我在看它”的傲慢，试着去想，会不会从头到尾，都是那个梦先找到了我们？"
+    ],
+    "credit": "取材自白海东同名绘画《洄》。原创配乐与合成声音。引文出自 Lewis Carroll, Through the Looking-Glass, Chapter XII. / Based on the painting Huí by Hydon BAI. Original score and synthesised sound. The quotation is from Chapter XII of Through the Looking-Glass.",
+    "scenes": [
+      [
+        0,
+        8.2,
+        "人脸占据右侧，一条暗色的鱼映在眼睛旁。",
+        "A face fills the right side of the frame. A dark fish appears beside the eye."
+      ],
+      [
+        8.2,
+        15.84,
+        "第一段英文在左上角出现。红鱼从右侧游入，遮住人脸。",
+        "The first line appears at upper left. A red fish enters from the right and passes over the face."
+      ],
+      [
+        15.84,
+        19.76,
+        "鱼眼占据近景，眼睛的位置在转场中对齐。",
+        "A fish eye fills the close-up. The eyes line up across the transition."
+      ],
+      [
+        19.76,
+        25.8,
+        "鱼骨和鱼鳍横过画面，第二段英文在右下角出现。",
+        "Fish bones and fins cross the frame. The second line appears at lower right."
+      ],
+      [
+        25.8,
+        35.92,
+        "鱼尾扫过，人脸重新显露。视野拉开，红鱼停在额头上方。",
+        "A tail passes, revealing the face. The view widens and the fish settles over the forehead."
+      ],
+      [
+        35.92,
+        40,
+        "完整原画停留至结束。",
+        "The complete painting remains on screen."
+      ]
+    ],
+    "cues": [
+      [
+        8.2,
+        15.84,
+        "他当然是我梦里的一部分——",
+        "He was part of my dream, of course—"
+      ],
+      [
+        19.76,
+        25.8,
+        "可我也是他梦里的一部分呀！",
+        "but then I was part of his dream, too!"
+      ]
+    ],
+    "slug": "hui",
+    "year": 2026,
+    "inner": "",
+    "original": "/films/hui/#original",
+    "poster": "/images/films/hui.png",
+    "video": "/videos/hui.mp4",
+    "translation": [
+      "You dream that he dreams of you",
+      "Waking up often gives us no answer. In the instant two parallel worlds meet, the observer and the observed can trade places. We are so used to thinking of ourselves as wide-awake spectators. We stand before a painting or on the bank of a river as though opening our eyes gave us the right to say what the world means.",
+      "Zhuangzi leaves the question of who dreamed whom unresolved. Through the Looking-Glass leaves us with the same question. “He was part of my dream, of course—but then I was part of his dream, too!”",
+      "In the Book of Songs, the character 洄 carries the persistence of someone searching upstream. It also holds the slight loss of control we feel when the current turns. We hurry in one direction, eager to settle the meaning of everything. Art lets you pause against the current and give up certainty. To leave every possibility open and choose no one’s answer for them is itself a gentle kind of freedom.",
+      "Let go of the arrogance of saying “I am looking at it.” Could it have been the dream that found us first?"
+    ],
+    "uploadDate": "2026-12-28"
+  }
+]
