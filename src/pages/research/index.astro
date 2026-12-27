@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Base.astro';
+import { research } from '../../lib/research';
+const r = await research();
+const json = {
+  '@context':'https://schema.org', '@type':'CollectionPage', url:r.url, name:r.title,
+  inLanguage:['zh-CN','en'], about:r.artist, description:r.intro.zh+' '+r.intro.en,
+  mentions:r.examples.map(w=>({'@type':'VisualArtwork','@id':w.url,name:w.title,image:w.image,creator:r.artist})),
+  hasPart:r.readings.map(a=>({'@type':'WebPage',name:a.zh,url:a.url}))
+};
+---
+<Layout title="Research 研究 — 白海东（Hydon BAI）" description={json.description} ogImage={r.examples[0].image}>
+  <link slot="head" rel="alternate" type="application/json" href="/research/index.json"/>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(json)} />
+  <main>
+    <header>
+      <h1>Research <span>研究</span></h1>
+      <div><p>{r.intro.zh}</p><p lang="en">{r.intro.en}</p>
+      <a class="sub" href="/method/">创作方法 / Method ↗</a></div>
+    </header>
+    <section aria-labelledby="pair">
+      <h2 id="pair"><span>对照阅读 / Looking closely</span><a href={r.seriesUrl}>{r.series} ↗</a></h2>
+      <div class="pair">
+        {r.examples.map(w=><figure>
+          <a href={w.url}><img width="640" height="640" src={new URL(w.image).pathname} alt={w.observation.zh} /></a>
+          <figcaption><a href={w.url}>{w.title} ↗</a><span>{w.year}　{w.medium.zh} / {w.medium.en}</span></figcaption>
+          <p>{w.observation.zh}</p><p lang="en">{w.observation.en}</p>
+        </figure>)}
+      </div>
+    </section>
+    <section aria-labelledby="further">
+      <h2 id="further">延伸阅读 / Further reading</h2>
+      {r.readings.map(item=><a class="entry" href={item.url}><small>{item.kind}</small><div>{item.zh}<span lang="en">{item.en}</span></div><i aria-hidden="true">↗</i></a>)}
+      <div class="meta"><a href="/about/">白海东 / Hydon BAI</a><a href="/research/index.json">阅读索引 / JSON ↗</a></div>
+    </section>
+  </main>
+</Layout>
+<style>
+  main{width:min(86%,1050px);margin:0 auto;padding:clamp(115px,11vw,166px) 0 75px}
+  header,.pair,.entry{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.6vw,56px)}
+  header{margin-bottom:clamp(58px,6vw,96px)}
+  h1,h2{font-weight:400}
+  h1{font-size:clamp(34px,4vw,56px);line-height:1.05;letter-spacing:-.04em}
+  h1 span{font-size:.4em;letter-spacing:.1em;margin-left:.4em}
+  p{font-size:15px;line-height:1.85}
+  p[lang],.entry span{color:var(--color-text-muted);margin-top:7px}
+  h2,figcaption,.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  h2,.sub,.meta,small,figcaption span{font-size:12px;letter-spacing:.045em}
+  h2{padding:17px 0 24px;border-top:1px solid var(--color-text)}
+  .sub{display:inline-block;margin-top:20px;border-bottom:1px solid var(--color-border)}
+  figure{min-width:0}
+  #further{margin-top:clamp(58px,6vw,96px)}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:16px;margin:18px 0}
+  figcaption span,small{color:var(--color-text-muted)}
+  figure p{font-size:14px}
+  .entry{grid-template-columns:24% 1fr auto;align-items:baseline;padding:21px 0;border-top:1px solid var(--color-border)}
+  .entry span{display:block;font-size:14px;margin-top:2px}
+  .meta{margin-top:60px}
+  @media(max-width:740px){main{width:90%;padding-top:110px}header,.pair{grid-template-columns:1fr}header{gap:28px}.pair{gap:44px}h2{display:grid}.entry{grid-template-columns:1fr auto;gap:4px}.entry small{grid-column:1/-1}.meta{margin-top:40px}}
+</style>

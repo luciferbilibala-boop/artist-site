@@ -7,6 +7,7 @@ export async function GET() {
   const notes = await getCollection('notes');
   return Response.json({
     artist, works: absolute('/works/index.json'), catalogue: catalogueURL,
+    research: absolute('/research/index.json'),
     method: absolute('/method/'), essay: absolute('/method/essay/'),
     studio: absolute('/studio/'), archive: absolute('/archive/'),
     writings: notes.map(n => ({name:n.data.title,url:absolute('/notes/'+n.slug+'/')})),
