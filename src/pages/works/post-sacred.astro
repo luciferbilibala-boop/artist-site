@@ -1,4 +1,5 @@
 ---
+import { films } from '../../films';
 import Layout from '../../layouts/Base.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { getCollection } from 'astro:content';
@@ -35,7 +36,7 @@ const filmVideoJsonLd = {
   name: '你未至，神未生',
   description: filmDescription,
   thumbnailUrl: filmPosterUrl,
-  uploadDate: '2026-12-18',
+  uploadDate: films.find(f => f.slug === 'you-have-not-arrived-god-is-not-born')!.uploadDate,
   dateCreated: '2026',
   datePublished: '2026-12-18',
   duration: 'PT4M50.125S',
@@ -70,7 +71,7 @@ data.images?.forEach(img => imageLookup.set(img.src.split('/').pop(), img));
 const imageAlt = (filename: string, fallback: string) => imageLookup.get(filename)?.altText || fallback;
 ---
 
-<Layout title="POST-SACRED — Works" description={data.subtitle}>
+<Layout ogImage={data.coverImage} title="POST-SACRED — Works" description={data.subtitle}>
   <JsonLd slot="head" data={data} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(filmVideoJsonLd)}></script>
   <main class="reader">

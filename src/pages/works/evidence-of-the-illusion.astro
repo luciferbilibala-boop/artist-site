@@ -1,4 +1,5 @@
 ---
+import { films } from '../../films';
 import Layout from '../../layouts/Base.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { getCollection } from 'astro:content';
@@ -56,7 +57,7 @@ const filmVideoJsonLd = {
   alternateName: '星图 / In Our Image',
   description: filmDescription,
   thumbnailUrl: filmPosterUrl,
-  uploadDate: '2026-12-18',
+  uploadDate: films.find(f => f.slug === 'all-within-the-light-cone-is-fate')!.uploadDate,
   dateCreated: '2026',
   datePublished: '2026-12-18',
   duration: 'PT3M3.018S',
@@ -85,7 +86,7 @@ const filmVideoJsonLd = {
 };
 ---
 
-<Layout title="幻觉的证据 — Works" description={data.description}>
+<Layout ogImage={data.coverImage} title="幻觉的证据 — Works" description={data.description}>
   <JsonLd slot="head" data={data} />
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(filmVideoJsonLd)}></script>
   <main class="reader">

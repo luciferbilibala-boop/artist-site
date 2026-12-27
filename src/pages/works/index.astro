@@ -1,5 +1,6 @@
 ---
 import { isDraftSeries } from '../../lib/published.mjs';
+import { descriptionFor } from '../../lib/catalogue';
 import Layout from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
@@ -9,6 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout title="Works｜白海东（Hydon BAI）" description="白海东（Hydon BAI）的作品与系列 · Selected works and series by Hydon BAI.">
+  <link slot="head" rel="alternate" type="application/json" href="/works/index.json" />
   <main class="works-page page-padding">
     <header class="page-header">
       <h1 class="page-title">Works</h1>
@@ -20,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class:list={['series-image-wrap', { 'series-image-contain': work.id.replace(/\.md$/, '') === 'evidence-of-the-illusion' }]}>
             <img
               src={`${base}${work.data.coverImage}`}
-              alt={work.data.coverAltText || work.data.title}
+              alt={work.data.coverImage.endsWith('/absence-01.jpg') ? descriptionFor('absence-01') : work.data.coverAltText || work.data.title}
               loading="lazy"
               decoding="async"
             />
@@ -32,10 +34,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </a>
       ))}
     </div>
+    <p class="catalogue-link"><a href="/works/catalogue/">作品档案 / Catalogue ↗</a></p>
   </main>
 </Layout>
 
 <style>
+  .catalogue-link {margin-top:var(--spacing-xl);font-size:13px;color:var(--color-text-muted)}
   .works-page {
     max-width: var(--max-width);
     margin: 0 auto;

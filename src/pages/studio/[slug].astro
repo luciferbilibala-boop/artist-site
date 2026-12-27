@@ -1,5 +1,6 @@
 ---
 import { artist } from '../../lib/published.mjs';
+import { artworkURL, descriptionFor } from '../../lib/catalogue';
 import Layout from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
@@ -33,8 +34,8 @@ const seriesPath = base + '/works/' + data.sourceSeries + '/';
 const description = artwork?.description || [title, '白海东（Hydon BAI）', series?.data.title, artwork?.year, artwork?.medium, artwork?.dimensions].filter(Boolean).join(' · ');
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const record = {
-  '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': url + '#artwork',
-  url, name: title, description, creator: artist, image: new URL(imagePath, Astro.site).href,
+  '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': artworkURL(data.sourceWork),
+  url, name: title, description: descriptionFor(data.sourceWork), creator: artist, image: new URL(imagePath, Astro.site).href,
   dateCreated: artwork?.year, artMedium: artwork?.medium,
   isPartOf: { '@type': 'CreativeWorkSeries', name: series?.data.title, url: new URL(seriesPath, Astro.site).href },
 };
@@ -51,7 +52,7 @@ const record = {
       <div class="sheet-image">
         <img
           src={imagePath}
-          alt={artwork?.altText || title}
+          alt={descriptionFor(data.sourceWork) || artwork?.altText || title}
           loading="eager"
           decoding="async"
         />

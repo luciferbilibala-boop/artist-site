@@ -13,7 +13,7 @@ data.images?.forEach(img => imageLookup.set(img.src.split('/').pop(), img));
 const imageAlt = (filename: string, fallback: string) => imageLookup.get(filename)?.altText || fallback;
 ---
 
-<Layout title="前往应许之地 — Works" description={data.subtitle}>
+<Layout ogImage={data.coverImage} title="前往应许之地 — Works" description={data.subtitle}>
   <JsonLd slot="head" data={data} />
   <main class="reader">
     <a href={`${base}/works`} class="reader-back">&larr; Works</a>

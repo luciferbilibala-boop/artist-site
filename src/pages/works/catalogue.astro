@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Base.astro';
+import { catalogue } from '../../lib/catalogue';
+const groups = await catalogue();
+---
+<Layout title="作品档案 / Catalogue — 白海东（Hydon BAI）" description="白海东原作双语档案，按系列列出作品信息、画面描述和相关短片。Bilingual records of works by Hydon BAI, with visual descriptions and related films.">
+  <link slot="head" rel="alternate" type="application/json" href="/works/index.json" />
+  <main class="page-padding">
+    <a href="/works/">← Works</a>
+    <h1>作品档案 <span lang="en">Catalogue</span></h1>
+    <p><a href="/about/">白海东 / Hydon BAI</a>　<a href="/method/">创作方法 / Method ↗</a></p>
+    <p>以下文字描述画面所见。请进入各系列阅读原文及创作阐释。双联画分左右两联著录。</p>
+    <p lang="en">These notes describe what is visible. Each series links to its original texts. Panels of a diptych are listed separately.</p>
+    <nav aria-label="系列 / Series">{groups.map(g => <a href={'#series-'+g.slug}>{g.name}</a>)}</nav>
+    {groups.map(g => <section id={'series-'+g.slug}>
+      <h2><a href={g.series}>{g.name} ↗</a></h2>
+      <small><a href={g.archive}>文字档案 / JSON</a>
+      {g.seriesFilm && <a href={g.seriesFilm.url}>系列衍生短片 / Related film · {g.seriesFilm.name} ↗</a>}</small>
+      {g.records.map(r => <article id={r.id}>
+        <div>
+          <h3><a href={'#'+r.id}>{r.title}</a></h3>
+          {r.diptych && <p>{r.diptych} · {r.panel}</p>}
+          <p>{r.year} · {r.medium ? r.medium.zh+' / '+r.medium.en : '媒材待核实 / Medium unconfirmed'} · {r.dimensions || '尺寸待核实 / Size unconfirmed'}</p>
+          <small><a href={r.image}>图像 / Image ↗</a>{r.studio && <a href={r.studio}>Studio ↗</a>}</small>
+        </div>
+        <div><p>{r.observation.zh}</p><p lang="en">{r.observation.en}</p></div>
+      </article>)}
+    </section>)}
+    <small><a href="/works/index.json">作品索引 / Works JSON</a><a href="/index.json">全站索引 / Site JSON</a><a href="/films/">艺术短片 / Films</a></small>
+  </main>
+</Layout>
+<style>
+  main{max-width:1060px;margin:auto;padding:140px 5vw 80px;line-height:1.8}
+  h1,h2,h3{font-weight:400;line-height:1.4}
+  h1{font-size:clamp(26px,4vw,44px);margin:52px 0 22px}
+  h1 span{margin-left:.4em}
+  h2{font-size:24px;margin:76px 0 12px}
+  h3{font-size:18px;margin-bottom:10px}
+  p{font-size:15px;margin:6px 0}
+  small,nav{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:13px;margin:16px 0 25px}
+  nav{margin-top:36px}
+  [lang=en],small,article div:first-child p{color:var(--color-text-muted)}
+  article{display:grid;grid-template-columns:2fr 3fr;gap:5%;padding:32px 0;border-top:1px solid var(--color-border)}
+  article,section{scroll-margin-top:100px}
+  article small{margin-bottom:0}
+  @media(max-width:720px){main{padding:100px 20px 64px}article{display:block}article small{margin-bottom:20px}h2{font-size:21px}}
+</style>

@@ -1,4 +1,5 @@
 ---
+import { facts, descriptionFor } from '../lib/catalogue';
 interface Props {
   data: {
     title?: string;
@@ -82,9 +83,14 @@ function buildArtwork(img: any) {
     name: extractTitle(img.caption),
     creator: artist,
   };
-  if (img.description) obj.description = img.description;
-  if (img.year) obj.dateCreated = img.year;
-  if (img.medium) obj.artMedium = img.medium;
+  const record = facts(img);
+  obj['@id'] = record.url;
+  obj.url = record.url;
+  obj.description = descriptionFor(img.id);
+  obj.dateCreated = record.year;
+  obj.artMedium = record.medium?.en;
+  img = { ...img, dimensions: record.dimensions };
+  obj.isPartOf = { '@id': seriesUrl + '#series' };
   if (img.dimensions) {
     const measure = img.dimensions.match(/^(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*cm$/i);
     if (measure && measure[1] === measure[2]) {
@@ -105,8 +111,6 @@ function buildArtwork(img: any) {
 const allImages = [
   ...(data.images || []),
   ...(data.diptychImages || []),
-  ...(data.detailImages || []),
-  ...(data.exhibitionImages || []),
 ];
 
 const artworks = allImages.filter(img => img.src).map(buildArtwork);

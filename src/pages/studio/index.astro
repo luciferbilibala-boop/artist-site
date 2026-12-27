@@ -1,4 +1,5 @@
 ---
+import { descriptionFor } from '../../lib/catalogue';
 import Layout from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
@@ -34,7 +35,7 @@ const resolved = studioEntries.map(entry => {
     year: artwork?.year,
     medium: artwork?.medium,
     dimensions: artwork?.dimensions,
-    altText: artwork?.altText,
+    altText: descriptionFor(data.sourceWork) || artwork?.altText,
     availability: data.availability,
     signature: data.signature,
     certificate: data.certificate,

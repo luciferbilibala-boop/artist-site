@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { artist } from '../lib/published.mjs';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -12,7 +13,18 @@ interface Props {
 
 const { title, description, ogImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+const ogImageUrl = new URL(ogImage || (path.startsWith('/method/') ? '/images/method/incision.jpg' : '/images/home/featured-poster.jpg'), Astro.site).href;
+const isEssay = path === '/method/essay/' || /^\/notes\/[^/]+\/$/.test(path);
+const pageType = isEssay ? 'Article' : path === '/contact/' ? 'ContactPage' :
+  ['/works/', '/works/catalogue/', '/archive/', '/films/', '/notes/', '/studio/'].includes(path) ? 'CollectionPage' :
+  path === '/method/' ? 'WebPage' : null;
+const pageRecord = pageType && {
+  '@context': 'https://schema.org', '@type': pageType, url: canonical,
+  name: title, description, isPartOf: { '@type':'WebSite', url:Astro.site?.href },
+  ...(isEssay ? { headline: title } : {}),
+  ...(path.startsWith('/method/') || path === '/works/catalogue/' ? { about: artist } : {}),
+};
 const faviconPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.png?v=2`;
 const faviconUrl = new URL(faviconPath, Astro.site).href;
 ---
@@ -39,6 +51,8 @@ const faviconUrl = new URL(faviconPath, Astro.site).href;
     <meta name="twitter:title" content={title} />
     {description && <meta name="twitter:description" content={description} />}
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    <link rel="index" type="application/json" href="/index.json" />
+    {pageRecord && <script type="application/ld+json" set:html={JSON.stringify(pageRecord).replace(/</g, '\\u003c')} />}
     <slot name="head" />
   </head>
   <body>

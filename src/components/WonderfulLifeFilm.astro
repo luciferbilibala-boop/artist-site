@@ -1,4 +1,5 @@
 ---
+import { films } from '../films';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const baseLink = new URL(`${base}/works/wonderful-life/`, Astro.site).href;
 const videoPath = `${base}/videos/wonderful-life.mp4`;
@@ -88,7 +89,7 @@ const film = {
   thumbnailUrl: new URL(posterPath, Astro.site).href,
   embedUrl: `${baseLink}#wonderful-life-film`,
   dateCreated: '2026',
-  uploadDate: '2026-12-19',
+  uploadDate: films.find(f => f.slug === 'wonderful-life')!.uploadDate,
   duration: 'PT3M16S',
   encodingFormat: 'video/mp4',
   width: 864,
