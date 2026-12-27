@@ -39,7 +39,7 @@ const parts = (line:string) => line.replaceAll('*','').split(/(\[[^\]]+\]\(https
       {f.cues.map(([a,b,z,e,spoken])=><div class="cue"><small>{clock(a)} – {clock(b)}</small><div>{spoken&&<q lang="fr">{spoken}</q>}<p>{z}</p><p lang="en">{e}</p></div></div>)}
     </div></section>
     <section><h2>创作阐释 <i>Interpretation</i></h2><div><p>{f.reading}</p><p lang="en">{f.interpretation}</p></div></section>
-    <div class="legend"><a href={f.archive}>文字档案 / Film record ↗ JSON</a>{f.uploadDate&&<span>官网上线 / Online　{f.uploadDate}</span>}</div>
+    <div class="legend"><a href={f.archive}>文字档案 / Film record ↗ JSON</a>{f.uploadDate&&<time datetime={f.uploadDate}>官网上线 / Online　{f.uploadDate.replace('T',' ').replace('+08:00',' UTC+8')}</time>}</div>
     <a class="next" href={next.watch}>下一部 / Next　 {next.name} →</a>
   </main>
 </Layout>

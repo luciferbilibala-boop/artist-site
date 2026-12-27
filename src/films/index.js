@@ -4,8 +4,10 @@ export const absolute = path => new URL(path, 'https://hydonbai.art').href;
 export const clock = t => new Date(Math.round(t * 1000)).toISOString().slice(14,23).replace(/\.000$/, '');
 // First publication dates belong in the catalog, never derive them from build time.
 const approved = records.filter(f=>!f.reviewOnly);
-if (process.env.GITHUB_ACTIONS==='true' && approved.some(f=>!f.uploadDate)) {
-  throw new Error('Confirm the first website publication date before deploying new films');
+if (process.env.GITHUB_ACTIONS==='true' && approved.some(f=>
+  !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+]08:00$/.test(f.uploadDate) || !Number.isFinite(Date.parse(f.uploadDate))
+)) {
+  throw new Error('Confirm the first website publication timestamp (+08:00) before deploying new films');
 }
 export const films = approved.map(f => ({
   ...f, artist, watch: '/films/'+f.slug+'/', archive: '/films/'+f.slug+'.json',
@@ -13,8 +15,8 @@ export const films = approved.map(f => ({
   tracks: ['zh','en'].map(lang => ({lang,src:'/films/'+f.slug+'.'+lang+'.vtt'}))
 }));
 export const paths = () => films.map(f=>({params:{slug:f.slug},props:{f}}));
-export const listing = ({name,artist,year,watch,archive,summary,en}) =>
-  ({name,artist,year,watch:absolute(watch),archive:absolute(archive),summary,en});
+export const listing = ({name,artist,year,uploadDate,watch,archive,summary,en}) =>
+  ({name,artist,year,uploadDate,watch:absolute(watch),archive:absolute(archive),summary,en});
 export function schema(f) {
   const creator = {'@type':'Person','@id':absolute('/about/#artist'),name:artist,alternateName:['白海东','Hydon BAI'],url:absolute('/about/')};
   return {
