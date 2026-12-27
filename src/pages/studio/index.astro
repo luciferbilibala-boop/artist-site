@@ -11,6 +11,11 @@ const withBase = (path?: string) => {
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;
 };
 
+// Preserve the published order for entries without explicit frontmatter order.
+const existingOrder = new Map([
+  ['nobody-is-watching', 0], ['nobody-in-control', 1],
+  ['odyssey-at-apogee', 2], ['specimen', 3],
+]);
 const resolved = studioEntries.map(entry => {
   const { data } = entry;
   const series = worksCollection.find(w => w.id.replace(/\.md$/, '').endsWith(data.sourceSeries));
@@ -38,7 +43,11 @@ const resolved = studioEntries.map(entry => {
     inquiryLink: withBase(data.inquiryLink),
     imagePath: series ? `${base}/images/works/${data.sourceSeries}/${data.sourceImage}` : '',
   };
-}).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+}).sort((a, b) =>
+  (a.order ?? 999) - (b.order ?? 999) ||
+  (existingOrder.get(a.slug) ?? 99) - (existingOrder.get(b.slug) ?? 99) ||
+  a.slug.localeCompare(b.slug)
+);
 ---
 
 <Layout title="Studio" description="Selected works currently available directly from the artist's studio.">
@@ -51,18 +60,18 @@ const resolved = studioEntries.map(entry => {
     <div class="studio-works">
       {resolved.map(work => (
         <section class="studio-work">
-          <div class="work-image-wrap">
+          <a class="work-image-wrap" href={base + "/studio/" + work.slug + "/"} aria-label={work.title}>
             <img
               src={work.imagePath}
               alt={work.altText || work.title}
               loading="lazy"
               decoding="async"
             />
-          </div>
+          </a>
 
           <div class="work-info">
             <div class="work-header">
-              <h2 class="work-title">{work.title}</h2>
+              <h2 class="work-title"><a href={base + "/studio/" + work.slug + "/"}>{work.title}</a></h2>
               <p class="work-series">{work.seriesName}</p>
             </div>
 
@@ -148,6 +157,7 @@ const resolved = studioEntries.map(entry => {
 
   /* Image */
   .work-image-wrap {
+    display: block;
     margin-bottom: var(--spacing-lg);
     background: #f5f4f2;
   }

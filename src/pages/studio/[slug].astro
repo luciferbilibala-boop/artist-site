@@ -1,4 +1,5 @@
 ---
+import { artist } from '../../lib/published.mjs';
 import Layout from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
@@ -28,9 +29,19 @@ const allImages = [
 const artwork = allImages.find(img => img.id === data.sourceWork);
 const title = artwork?.caption?.split(',')[0]?.trim() || data.sourceWork;
 const imagePath = series ? `${base}/images/works/${data.sourceSeries}/${data.sourceImage}` : '';
+const seriesPath = base + '/works/' + data.sourceSeries + '/';
+const description = artwork?.description || [title, '白海东（Hydon BAI）', series?.data.title, artwork?.year, artwork?.medium, artwork?.dimensions].filter(Boolean).join(' · ');
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const record = {
+  '@context': 'https://schema.org', '@type': 'VisualArtwork', '@id': url + '#artwork',
+  url, name: title, description, creator: artist, image: new URL(imagePath, Astro.site).href,
+  dateCreated: artwork?.year, artMedium: artwork?.medium,
+  isPartOf: { '@type': 'CreativeWorkSeries', name: series?.data.title, url: new URL(seriesPath, Astro.site).href },
+};
 ---
 
-<Layout title={`${title} — Studio`} description={artwork?.description || title}>
+<Layout title={`${title} — Studio`} description={description} ogImage={imagePath}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(record).replace(/</g, '\\u003c')} />
   <main class="viewing-sheet">
     <header class="sheet-header">
       <a href={`${base}/studio`} class="sheet-back">Studio</a>
@@ -49,7 +60,7 @@ const imagePath = series ? `${base}/images/works/${data.sourceSeries}/${data.sou
       <aside class="sheet-meta">
         <div class="meta-primary">
           <h1 class="meta-title">{title}</h1>
-          {series && <p class="meta-series">{series.data.title}</p>}
+          {series && <p class="meta-series"><a href={seriesPath}>{series.data.title}</a></p>}
         </div>
 
         <dl class="meta-specs">

@@ -1,4 +1,5 @@
 ---
+import { isDraftSeries } from '../../lib/published.mjs';
 import Layout from '../../layouts/Base.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import ImageViewer from '../../components/ImageViewer.astro';
@@ -22,6 +23,14 @@ const { Content } = await work.render();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
+{isDraftSeries(work.id) ? (
+  <Layout title="Works｜白海东（Hydon BAI）">
+    <meta slot="head" name="robots" content="noindex, noimageindex" />
+    <main class="series-detail page-padding">
+      <a href={base + '/works/'} class="back-link">← Works / 作品与系列</a>
+    </main>
+  </Layout>
+) : (
 <Layout title={`${data.title} — Works`} description={data.description || data.subtitle} ogImage={data.coverImage ? `${base}${data.coverImage}` : undefined}>
   <JsonLd slot="head" data={data} />
   <main class="series-detail page-padding">
@@ -95,6 +104,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     {work.id.replace(/\.md$/, '') === 'wonderful-life' && <WonderfulLifeFilm />}
   </main>
 </Layout>
+)}
 
 <style>
   .series-detail {

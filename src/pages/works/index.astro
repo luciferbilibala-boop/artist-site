@@ -1,13 +1,14 @@
 ---
+import { isDraftSeries } from '../../lib/published.mjs';
 import Layout from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
-const works = await getCollection('works', ({ id }) => !['sculpture', 'other'].includes(id.replace(/\.md$/, '')));
+const works = await getCollection('works', ({ id }) => !isDraftSeries(id));
 works.sort((a, b) => a.data.order - b.data.order);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Layout title="Works" description="作品与系列">
+<Layout title="Works｜白海东（Hydon BAI）" description="白海东（Hydon BAI）的作品与系列 · Selected works and series by Hydon BAI.">
   <main class="works-page page-padding">
     <header class="page-header">
       <h1 class="page-title">Works</h1>

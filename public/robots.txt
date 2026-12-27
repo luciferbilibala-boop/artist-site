@@ -3,3 +3,5 @@ Allow: /
 
 Sitemap: https://hydonbai.art/sitemap-index.xml
 Sitemap: https://hydonbai.art/video-sitemap.xml
+
+Sitemap: https://hydonbai.art/image-sitemap.xml
