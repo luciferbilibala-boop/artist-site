@@ -1,13 +1,25 @@
 ---
 import Layout from '../../layouts/Base.astro';
 import {films,artist,clock} from '../../films';
+const features=films.filter(f=>f.featureParagraph != null);
+const programme=films.filter(f=>f.featureParagraph == null);
 ---
 <Layout title={'Films · 艺术短片 | '+artist} description="白海东作品衍生艺术短片、原作与双语文字档案。Art shorts by Hydon BAI, with original works and bilingual film records." ogImage={films[0].poster}>
   <link slot="head" rel="alternate" type="application/json" href="/films/index.json" />
   <main class="container page-padding">
     <header><h1>Films <span>艺术短片</span></h1><small>{artist}</small></header>
+    {features.map(f => <a class="feature" href={f.watch}>
+      <img src={f.poster} width={f.width} height={f.height} alt={f.posterSource.zh+' '+f.posterSource.en} fetchpriority="high" />
+      <div>
+        <small>{f.work}　 ·　 {f.year}　 {clock(f.seconds)}</small>
+        <h2>{f.name}</h2>
+        <p>{f.body[f.featureParagraph]}</p>
+        <p lang="en">{f.translation[f.featureParagraph]}</p>
+        <span>观看短片 / Watch film ↗</span>
+      </div>
+    </a>)}
     <div class="shelf">
-      {films.map(f=><a href={f.watch}>
+      {programme.map(f=><a href={f.watch}>
         <img loading={f.slug===films[0].slug?"eager":"lazy"} src={f.poster} alt={f.name+' · 影片海报 / Film poster'} />
         <div><h2>{f.name}</h2><small>{f.year}　 {clock(f.seconds).split('.')[0]}</small></div>
         <p>{f.work}</p>
@@ -24,6 +36,21 @@ import {films,artist,clock} from '../../films';
   .shelf a{display:block;min-width:0}
   .shelf a:last-child:nth-child(odd){grid-column:1/-1;width:34.92%}
   img{width:100%}
+  .feature{display:grid;grid-template-columns:9fr 16fr;column-gap:3%;align-items:center;padding:0 0 56px;margin-bottom:56px;border-bottom:1px solid var(--color-border)}
+  .feature img{width:min(100%,36svh);height:auto}
+  .feature div{max-width:33rem}
+  .feature h2{font:400 clamp(29px,3vw,42px)/1.5 var(--font-serif);margin:15px 0 34px;text-wrap:balance}
+  .feature p{font:400 18px/1.95 var(--font-serif);color:var(--color-text);margin:0}
+  .feature p[lang=en]{font:italic 17px/1.55 Georgia,serif;color:var(--color-text-muted);margin-top:12px}
+  .feature span{display:inline-block;margin:38px 0 0;font:13px/1.6 var(--font-sans);letter-spacing:.04em;border-bottom:1px solid var(--color-text)}
+  @media(max-width:760px){
+    .feature{display:flex;flex-direction:column;gap:24px;margin-bottom:36px;padding-bottom:38px}
+    .feature img{width:min(100%,32svh)}
+    .feature div{width:100%}
+    .feature h2{font-size:clamp(21px,6.4vw,29px);margin:7px 0 14px}
+    .feature p,.feature p[lang=en]{font-size:15px}
+    .feature span{margin-top:18px}
+  }
   .shelf div{margin-top:18px}
   h2{font:400 clamp(20px,2vw,26px) var(--font-serif);letter-spacing:.04em}
   p,small,.record{font-size:12px;color:var(--color-text-muted);letter-spacing:.05em}

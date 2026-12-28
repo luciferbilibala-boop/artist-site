@@ -1,0 +1,36 @@
+---
+const { film: f } = Astro.props;
+---
+<div class="film-sources">
+  <p><a href={f.original}>{f.work} ↗</a>　{f.sourceYear} · {f.medium.zh} / {f.medium.en}</p>
+  <div class="paintings">
+    {f.paintings.map(p => <a href={p.url}>
+      <figure>
+        <img loading="lazy" src={p.image} alt={p.zh+' / '+p.en}/>
+        <figcaption>{p.zh} <span lang="en">{p.en}</span><small>{p.dimensions}</small></figcaption>
+      </figure>
+    </a>)}
+  </div>
+  <p>原创配乐 / Original score　《{f.score.name}》</p>
+  <p>{f.sound.zh}</p>
+  <p lang="en">{f.sound.en}</p>
+  <small>封面取自正片 / Cover frame　{f.posterSource.timecode} · {f.posterSource.fps} fps</small>
+</div>
+<style is:inline>
+  .film-sources .paintings{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin:30px 0 40px}
+  .film-sources img{width:100%;height:clamp(152px,23vw,252px);object-fit:contain;object-position:left bottom}
+  .film-sources figure{margin:0}
+  .film-sources figcaption{margin-top:12px;font:17px/1.6 var(--font-serif)}
+  .film-sources figcaption span,.film-sources small{display:block;font:13px/1.6 var(--font-sans);color:var(--color-text-muted)}
+  .film-sources p{color:var(--color-text);margin-top:8px;line-height:1.95}
+  .film-sources p:first-child{margin-top:0}
+  .film-sources p a{text-decoration:underline;text-underline-offset:4px}
+  .film-sources p[lang=en]{font-size:15px;color:#646464;line-height:1.65}
+  .film-sources>small{margin-top:24px;font-variant-numeric:tabular-nums}
+  @media(max-width:600px){
+    .film-sources .paintings{gap:22px 14px;margin-top:18px}
+    .film-sources img{height:38vw}
+    .film-sources figcaption{font-size:15px}
+    .film-sources figcaption span,.film-sources small{font-size:12px}
+  }
+</style>

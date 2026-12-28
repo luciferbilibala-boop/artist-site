@@ -19,12 +19,29 @@ export const listing = ({name,artist,year,uploadDate,watch,archive,summary,en}) 
   ({name,artist,year,uploadDate,watch:absolute(watch),archive:absolute(archive),summary,en});
 export function schema(f) {
   const creator = {'@type':'Person','@id':absolute('/about/#artist'),name:artist,alternateName:['白海东','Hydon BAI'],url:absolute('/about/')};
+  const source = {'@type':'CreativeWork',name:f.work,url:absolute(f.original),creator};
+  if (f.paintings) {
+    source.dateCreated = String(f.sourceYear);
+    source.hasPart = f.paintings.map(p => ({
+      '@type':'VisualArtwork','@id':p.url,url:p.url,name:p.zh,alternateName:p.en,
+      image:absolute(p.image),dateCreated:source.dateCreated,creator,
+      artMedium:[f.medium.zh,f.medium.en],size:p.dimensions
+    }));
+  }
   return {
     '@context':'https://schema.org','@type':'VideoObject','@id':absolute(f.watch)+'#film',
     name:f.name,description:f.summary,abstract:f.en,url:absolute(f.watch),
     mainEntityOfPage:absolute(f.watch),thumbnailUrl:absolute(f.poster),contentUrl:absolute(f.video),
     uploadDate:f.uploadDate,dateCreated:String(f.year),duration:f.duration,encodingFormat:'video/mp4',
-    creator,isBasedOn:{'@type':'CreativeWork',name:f.work,url:absolute(f.original),creator},
+    creator,isBasedOn:source,
+    ...(f.width && {width:f.width,height:f.height}),
+    ...(f.inner && f.paintings && {alternateName:f.inner}),
+    ...(f.score && {hasPart:{'@type':'MusicComposition',name:f.score.name,description:f.score.zh+' '+f.score.en}}),
+    ...(f.references && {mentions:f.references.map(ref=>({
+      '@type':ref.type,name:ref.name,alternateName:ref.zh,
+      ...(ref.year && {dateCreated:String(ref.year)}),
+      ...(ref.director && {director:{'@type':'Person',name:ref.director}})
+    }))}),
     transcript:f.cues.map(([, ,zh,en,spoken])=>[spoken,zh,en].filter(Boolean).join(' / ')).join('\n'),
     caption:f.tracks.map(t=>({'@type':'MediaObject',contentUrl:absolute(t.src),encodingFormat:'text/vtt',inLanguage:t.lang}))
   };

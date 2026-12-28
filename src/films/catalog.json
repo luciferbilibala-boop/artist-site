@@ -1,5 +1,274 @@
 [
   {
+    "slug": "the-brittle-thorn",
+    "featureParagraph": 3,
+    "name": "在一颗石榴籽落地之前",
+    "heading": "在一颗石榴籽落地之前",
+    "titleNote": "英文释义 / English gloss · Before a Pomegranate Seed Hits the Ground",
+    "inner": "徒花棘 / THE BRITTLE THORN",
+    "work": "徒花棘 / The Brittle Thorn",
+    "original": "https://hydonbai.art/works/brittle-thorn/",
+    "year": 2026,
+    "seconds": 84,
+    "uploadDate": "2026-12-29T04:40:10+08:00",
+    "video": "/videos/the-brittle-thorn.mp4",
+    "poster": "/images/films/the-brittle-thorn.png",
+    "posterSource": {
+      "frameIndex": 320,
+      "fps": 30,
+      "timecode": "00:00:10:20",
+      "seconds": 10.667,
+      "zh": "悬在画框外的花瓣和石榴籽，在这一刻合成一朵花。",
+      "en": "Petals and pomegranate seeds suspended outside the frame align to form a flower."
+    },
+    "width": 1080,
+    "height": 1920,
+    "summary": "一颗石榴籽从餐桌上落下。它还悬在半空，四幅油画已在同一个梦里相遇。花瓣越出画框，白瓷盘里浮现一只高跟鞋。等石榴籽终于触地，它的倒影先动了。",
+    "en": "A pomegranate seed falls from a table. While it hangs in the air, four paintings meet in a single dream. Petals spill out of the frame. A high heel appears inside a porcelain plate. Once the seed touches down, its reflection moves first.",
+    "body": [
+      "人很少对自己喜欢的东西心存戒备。",
+      "古典静物画总喜欢在最丰盛的宴席上提醒人们死亡：鲜花会枯萎，果实会腐烂。而到了今天，危险或许早已懂得如何以美丽的面貌出现在我们的生活里。它藏在被精心布置的餐桌上，藏在我们对美好生活的想象里，甚至藏在我们自以为是的自由选择中。",
+      "这次的视频创作让我想起一直喜欢的导演今敏（Satoshi Kon）的《红辣椒》，我试着让四幅原本独立的油画在梦境里共享同一个瞬间。所有的故事发生在一颗石榴籽落地之前：从一朵华丽的花，到一只亦步亦趋的小黄鸭，最后连石榴籽自己的倒影都提前为它选好了方向。",
+      "如果我的倒影比我更早知道我要去哪里，那么这一路我究竟有多自由？",
+      "《徒花棘》（The Brittle Thorn）｜白海东（Hydon BAI）2025年同名油画系列衍生艺术短片，2026，84秒。",
+      "**创作参考**｜Vanitas（虚空派静物画）；今敏《红辣椒》（Paprika，2006）。\n**原创配乐**｜《加冕》（AI辅助生成，后期剪辑与声音设计）"
+    ],
+    "translation": [
+      "We rarely feel the need to guard ourselves against the things we love.",
+      "In classical still lifes, it was at the most lavish feasts that painters liked to remind us of death. Flowers would wither. Fruit would rot. Today, danger may already have learnt how to enter our lives in the guise of beauty. It hides in a carefully laid table, in our idea of a good life, even in the choices we believe we make freely.",
+      "Making this film brought to mind Paprika by Satoshi Kon, a director I have long admired. I tried to let four separate paintings share a single moment in a dream. The whole story unfolds before a pomegranate seed hits the ground. It takes us from a sumptuous flower to a little yellow duck following faithfully in someone’s footsteps. In the end, even the seed’s own reflection has already chosen a direction for it.",
+      "If my reflection knows where I am going before I do, how free have I been along the way?",
+      "The Brittle Thorn, 2026. An 84-second art film drawn from the 2025 series of oil paintings of the same name by 白海东 (Hydon BAI).",
+      "Creative references include the vanitas tradition in still life and Satoshi Kon’s Paprika (2006).",
+      "The original score, 《加冕》, was created with AI assistance, followed by editing and sound design."
+    ],
+    "sourceYear": 2025,
+    "medium": {
+      "zh": "布面油画",
+      "en": "Oil on canvas"
+    },
+    "paintings": [
+      {
+        "zh": "漂亮的空虚",
+        "en": "Pretty Vacant",
+        "url": "https://hydonbai.art/works/catalogue/#pretty-vacant",
+        "image": "/images/works/brittle-thorn/pretty-vacant.jpg",
+        "dimensions": "40 × 40 cm"
+      },
+      {
+        "zh": "日常的刺杀",
+        "en": "Anarchy in the Domestic",
+        "url": "https://hydonbai.art/works/catalogue/#anarchy-in-the-domestic",
+        "image": "/images/works/brittle-thorn/anarchy-in-the-domestic.jpg",
+        "dimensions": "40 × 60 cm"
+      },
+      {
+        "zh": "静物即破坏",
+        "en": "The Sabotage",
+        "url": "https://hydonbai.art/works/catalogue/#the-sabotage",
+        "image": "/images/works/brittle-thorn/the-sabotage.jpg",
+        "dimensions": "40 × 60 cm"
+      },
+      {
+        "zh": "被人塑造的未来",
+        "en": "No Future",
+        "url": "https://hydonbai.art/works/catalogue/#no-future",
+        "image": "/images/works/brittle-thorn/no-future.jpg",
+        "dimensions": "40 × 60 cm"
+      }
+    ],
+    "score": {
+      "name": "加冕",
+      "zh": "AI辅助生成原创配乐，后期剪辑与声音设计。",
+      "en": "An original score created with AI assistance, with subsequent editing and sound design."
+    },
+    "sound": {
+      "dialogue": false,
+      "narration": false,
+      "zh": "轻响之后，水滴声与拨弦声交错。鞋跟停下，小黄鸭又向前挪了一步，管风琴在此时响起。落地前，声音留出一段空白。最后，管风琴伴随四幅原画再度响起。",
+      "en": "A single chime gives way to drops of liquid and plucked strings. As the heel stops and the duck takes one more step, an organ swells. A pause precedes the impact. The organ returns as the four paintings appear."
+    },
+    "references": [
+      {
+        "type": "DefinedTerm",
+        "name": "Vanitas",
+        "zh": "虚空派静物画",
+        "en": "Vanitas still life"
+      },
+      {
+        "type": "Movie",
+        "name": "Paprika",
+        "zh": "红辣椒",
+        "en": "Paprika",
+        "year": 2006,
+        "director": "今敏（Satoshi Kon）"
+      }
+    ],
+    "scenes": [
+      [
+        0,
+        3.933,
+        "窗影落在墙上。镜头推近《漂亮的空虚》，一把手枪横在白盘里，枪身下方出现一颗红籽。",
+        "Shadows cross a wall. The camera closes in on Pretty Vacant. A pistol lies across a white plate, and a red seed appears beneath the pistol."
+      ],
+      [
+        3.933,
+        7.8,
+        "石榴籽、红色汁液和花瓣从画里涌出来。镜头绕过近处的红籽，身后的画框逐渐倾斜。",
+        "Seeds, red juice and petals burst out of the painting. The camera moves around the nearest seeds as the frame tilts behind them."
+      ],
+      [
+        7.8,
+        11.3,
+        "飞散的物体近乎悬停。视角转到花心正面，分散在不同深度的红白花瓣短暂合拢，一颗石榴籽停在花蕊中央。",
+        "The flying objects seem suspended. Seen head-on, red and white petals at different depths briefly line up. A pomegranate seed rests among the stamens."
+      ],
+      [
+        11.3,
+        15,
+        "镜头越过花瓣，靠近花心的石榴籽。红色渐渐占满整个画面。",
+        "The camera slips past the petals and approaches the seed at the centre. Red fills the screen."
+      ],
+      [
+        15,
+        20.5,
+        "从《日常的刺杀》里剖开的石榴向外拉远。枝叶、黄果和从右下伸入的枪一同回到视野，画框开始旋转。",
+        "The view pulls back from the split pomegranate in Anarchy in the Domestic. Branches, yellow fruit and a pistol entering from the lower right come into view. The frame begins to turn."
+      ],
+      [
+        20.5,
+        25.5,
+        "桌面转向观众，红籽在果实四周排成数列。半颗石榴和一枚黄果一起离开平面。",
+        "The tabletop turns towards us. Red seeds line up in rows around the fruit. Half a pomegranate and a yellow fruit lift away from the surface."
+      ],
+      [
+        25.5,
+        28.667,
+        "镜头穿过悬浮的红籽，贴近黄色果皮，果皮上的油彩笔触变得清晰。",
+        "The camera moves between suspended seeds and closes in on the yellow skin of the fruit. Individual brushstrokes come into focus."
+      ],
+      [
+        28.667,
+        34.5,
+        "黄果接上《静物即破坏》中的黄果。镜头退远，白桌布、红色汁痕、手枪和空盘露出来，浅色花瓣飘过画框。",
+        "A match cut carries the yellow fruit into The Sabotage. The camera draws back to reveal a white cloth, red stains, a pistol and an empty plate. Pale petals drift past the frame."
+      ],
+      [
+        34.5,
+        38.5,
+        "画面变暗，白瓷盘从桌面升起，倾斜着转向镜头，盘沿勾出一圈亮光。",
+        "As the painting darkens, the white plate lifts off the table and turns towards the camera. Light traces the rim."
+      ],
+      [
+        38.5,
+        43,
+        "盘心浮现一只白色高跟鞋和蓝色地砖。镜头向盘底推近，圆形瓷边退出画面。",
+        "A white high heel and blue tiles appear inside the plate. The camera pushes in until the porcelain rim disappears."
+      ],
+      [
+        43,
+        49,
+        "镜头从鞋跟拉开，显出《被人塑造的未来》。一只黄色玩具鸭紧跟着白鞋，前方横着粗绳和裂开的石榴。",
+        "The camera pulls back from the heel to reveal No Future. A yellow toy duck follows the white shoes. A thick rope and split pomegranates lie in its path."
+      ],
+      [
+        49,
+        54.5,
+        "小黄鸭在鞋跟旁低下头，又抬起来。鞋跟已经停住，鸭子仍向前挪了一步。",
+        "The duck dips its head beside the heel, then lifts it. The heel comes to a stop. The duck takes one more step."
+      ],
+      [
+        54.5,
+        58.067,
+        "视线离开小黄鸭，沿着鞋尖向下，掠过横在蓝色地砖上的粗绳。",
+        "The view leaves the duck, travels down past the toe of the shoe and skims the strands of rope across the blue tiles."
+      ],
+      [
+        58.067,
+        62.833,
+        "绳索的近景切回最初的画框下沿。镜头拉开，第一幅画重新出现，一颗石榴籽还悬在画框下方。",
+        "The rope gives way to the lower edge of the first frame. As the view widens, Pretty Vacant reappears. A pomegranate seed still hangs beneath it."
+      ],
+      [
+        62.833,
+        64.633,
+        "红籽穿过斜光，落到有反光的地面上，轻轻弹起，几点细小的红色液滴向外飞溅。",
+        "The seed falls through a shaft of light, lands on a reflective floor and bounces. Tiny red droplets scatter."
+      ],
+      [
+        64.633,
+        68.8,
+        "倒影先向右移，石榴籽随后才跟过去。它们再度重合，画面渐黑。",
+        "The reflection shifts to the right. Only then does the seed follow. They come back into alignment as the image fades to black."
+      ],
+      [
+        68.8,
+        72,
+        "黑底上显出中英文片名《徒花棘》与 THE BRITTLE THORN，随后淡出。",
+        "The Chinese and English titles, 徒花棘 and THE BRITTLE THORN, appear on black and fade out."
+      ],
+      [
+        72,
+        75,
+        "《漂亮的空虚》全幅与展签，方形画幅中是一把躺在瓷盘里的枪。",
+        "Pretty Vacant and its label. A pistol lies on a plate in the square painting."
+      ],
+      [
+        75,
+        78,
+        "《日常的刺杀》全幅与展签，竖幅中剖开的石榴与手枪分处上下。",
+        "Anarchy in the Domestic and its label. In the vertical canvas, a split pomegranate sits above a pistol."
+      ],
+      [
+        78,
+        81,
+        "《静物即破坏》全幅与展签，横向展开的餐桌上留下空盘和红色汁痕。",
+        "The Sabotage and its label. An empty plate and red stains remain on a table that stretches across the canvas."
+      ],
+      [
+        81,
+        84,
+        "《被人塑造的未来》全幅与展签，白鞋、小黄鸭与绳索在蓝色砖面上重现，画面淡出。",
+        "No Future and its label. White heels, the yellow duck and the rope reappear on the blue tiles. The image fades out."
+      ]
+    ],
+    "note": "无对白，无旁白。下列文字来自片名和片尾四张展签，按中、英文分别整理，媒材附英译。左上角全程为手写签名与 @Hydon_Bai。 / No dialogue or narration. The text below comes from the title card and the four artwork labels, separated by language. The medium is translated into English. A signature and @Hydon_Bai appear throughout at upper left.",
+    "cues": [
+      [
+        68.8,
+        72,
+        "徒花棘",
+        "THE BRITTLE THORN"
+      ],
+      [
+        72,
+        75,
+        "徒花棘 — 01 / 04 · 漂亮的空虚\n白海东 · 2025 · 布面油画 · 40 × 40 cm",
+        "01 / 04 · Pretty Vacant\nHydon BAI · 2025 · Oil on canvas · 40 × 40 cm"
+      ],
+      [
+        75,
+        78,
+        "徒花棘 — 02 / 04 · 日常的刺杀\n白海东 · 2025 · 布面油画 · 40 × 60 cm",
+        "02 / 04 · Anarchy in the Domestic\nHydon BAI · 2025 · Oil on canvas · 40 × 60 cm"
+      ],
+      [
+        78,
+        81,
+        "徒花棘 — 03 / 04 · 静物即破坏\n白海东 · 2025 · 布面油画 · 40 × 60 cm",
+        "03 / 04 · The Sabotage\nHydon BAI · 2025 · Oil on canvas · 40 × 60 cm"
+      ],
+      [
+        81,
+        84,
+        "徒花棘 — 04 / 04 · 被人塑造的未来\n白海东 · 2025 · 布面油画 · 40 × 60 cm",
+        "04 / 04 · No Future\nHydon BAI · 2025 · Oil on canvas · 40 × 60 cm"
+      ]
+    ],
+    "reading": "花只在一个角度完整。镜头再走一步，花瓣就散了。到了地面，倒影替石榴籽先走了这一步。观众为了看清那朵花，一路跟着镜头走，正如小黄鸭跟着鞋跟走。虚空派静物画借花果提醒人们时间的流逝，《徒花棘》把时间停在盛放的一刻。我们的目光是怎样被引到这里的？今敏《红辣椒》带来的启发，藏在两幅画的接缝里。视线还停在那枚黄果上，身边的餐桌已经换了。",
+    "interpretation": "The flower is whole from only one angle. One more step and the petals fall apart. On the floor, the reflection takes that step for the seed. We follow the camera to see the flower just as the duck follows the heel. Where a vanitas painting uses fruit and flowers to mark the passage of time, The Brittle Thorn asks how our gaze came to rest here, at the very moment of flowering. The influence of Satoshi Kon’s Paprika is felt in the cut between two paintings. Our eyes are still on the same yellow fruit when we realise the table has changed."
+  },
+  {
     "name": "时间的香水",
     "heading": "时间的香水｜The Perfume of Time",
     "titleNote": "The Perfume of Time",

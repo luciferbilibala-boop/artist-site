@@ -1,9 +1,12 @@
 ---
 import Layout from '../../layouts/Base.astro';
+import SourceWorks from '../../films/SourceWorks.astro';
 import {paths,artist,absolute,clock,schema,films} from '../../films';
 export function getStaticPaths(){return paths()}
 const {f}=Astro.props;
-const next=films[(films.findIndex(item=>item.slug===f.slug)+1)%films.length];
+// The featured film leads into the existing programme without changing its next-film links.
+const programme=films.filter(item=>item.featureParagraph == null);
+const next=programme[(programme.findIndex(item=>item.slug===f.slug)+1)%programme.length] ?? films[0];
 const parts = (line:string) => line.replaceAll('*','').split(/(\[[^\]]+\]\(https:[^)]+\))/g).map(s=>s.match(/^\[(.+)\]\((https:.+)\)$/) || [s]);
 ---
 <Layout title={f.name+' · Films | '+artist} description={f.summary} ogImage={f.poster} video={f.video}>
@@ -16,7 +19,7 @@ const parts = (line:string) => line.replaceAll('*','').split(/(\[[^\]]+\]\(https
   <main class="container page-padding">
     <a href="/films/" class="label">← Films　艺术短片</a>
     <header><h1>{f.name}</h1><small>{artist}　 {f.year}　 <time datetime={f.duration}>{clock(f.seconds)}</time></small></header>
-    <video id="film" controls playsinline preload="metadata" poster={f.poster} src={f.video} aria-label={f.name}>
+    <video id="film" controls playsinline preload="metadata" poster={f.poster} src={f.video} aria-label={f.name} width={f.width} height={f.height}>
       {f.tracks.map(t=><track kind="subtitles" srclang={t.lang} label={t.lang==='en'?'English':'中文'} src={t.src}/>)}
       <a href={f.video}>播放影片 / Open film</a>
     </video>
@@ -30,7 +33,7 @@ const parts = (line:string) => line.replaceAll('*','').split(/(\[[^\]]+\]\(https
     <section><h2>正文英译 <i>English translation</i></h2>
       <article>{f.translation.map(paragraph=><p lang="en">{paragraph}</p>)}</article>
     </section>
-    {f.credit&&<section id="original"><h2>原作与声音 <i>Artwork & sound</i></h2><div><p>{f.credit}</p></div></section>}
+    {f.paintings&&<section id="original"><h2>原作与声音 <i>Artworks & sound</i></h2><SourceWorks film={f}/></section>}{f.credit&&<section id="original"><h2>原作与声音 <i>Artwork & sound</i></h2><div><p>{f.credit}</p></div></section>}
     <section><h2>画面记录 <i>Scene guide</i></h2><div>
       {f.scenes.map(([a,b,z,e])=><div class="scene"><small>{clock(a)} – {clock(b)}</small><p>{z}</p><p lang="en">{e}</p></div>)}
     </div></section>
