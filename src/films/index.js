@@ -23,9 +23,14 @@ export function schema(f) {
   if (f.paintings) {
     source.dateCreated = String(f.sourceYear);
     source.hasPart = f.paintings.map(p => ({
-      '@type':'VisualArtwork','@id':p.url,url:p.url,name:p.zh,alternateName:p.en,
-      image:absolute(p.image),dateCreated:source.dateCreated,creator,
-      artMedium:[f.medium.zh,f.medium.en],size:p.dimensions
+      '@type':'VisualArtwork','@id':p.id??p.url,url:p.url,name:p.zh,alternateName:p.en,
+      image:p.panels?p.panels.map(panel=>absolute(panel.image)):absolute(p.image),dateCreated:source.dateCreated,creator,
+      artMedium:[f.medium.zh,f.medium.en],size:p.dimensions,
+      ...(p.panels && {hasPart:p.panels.map(panel=>({
+        '@type':'VisualArtwork','@id':panel.url,url:panel.url,name:p.zh+' · '+panel.zh,alternateName:p.en+' · '+panel.en,
+        image:absolute(panel.image),dateCreated:source.dateCreated,creator,artMedium:[f.medium.zh,f.medium.en],
+        ...(panel.dimensions ? {size:panel.dimensions} : {description:panel.sizeNote})
+      }))})
     }));
   }
   return {
@@ -36,7 +41,7 @@ export function schema(f) {
     creator,isBasedOn:source,
     ...(f.width && {width:f.width,height:f.height}),
     ...(f.inner && f.paintings && {alternateName:f.inner}),
-    ...(f.score && {hasPart:{'@type':'MusicComposition',name:f.score.name,description:f.score.zh+' '+f.score.en}}),
+    ...(f.score && {hasPart:{'@type':'MusicComposition',name:f.score.name??'原创配乐 / Original score',description:f.score.zh+' '+f.score.en}}),
     ...(f.references && {mentions:f.references.map(ref=>({
       '@type':ref.type,name:ref.name,alternateName:ref.zh,
       ...(ref.year && {dateCreated:String(ref.year)}),

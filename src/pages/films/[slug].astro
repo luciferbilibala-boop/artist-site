@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Base.astro';
 import SourceWorks from '../../films/SourceWorks.astro';
+import SourceWorksPanels from '../../films/SourceWorksPanels.astro';
 import {paths,artist,absolute,clock,schema,films} from '../../films';
 export function getStaticPaths(){return paths()}
 const {f}=Astro.props;
@@ -33,7 +34,7 @@ const parts = (line:string) => line.replaceAll('*','').split(/(\[[^\]]+\]\(https
     <section><h2>正文英译 <i>English translation</i></h2>
       <article>{f.translation.map(paragraph=><p lang="en">{paragraph}</p>)}</article>
     </section>
-    {f.paintings&&<section id="original"><h2>原作与声音 <i>Artworks & sound</i></h2><SourceWorks film={f}/></section>}{f.credit&&<section id="original"><h2>原作与声音 <i>Artwork & sound</i></h2><div><p>{f.credit}</p></div></section>}
+    {f.paintings&&<section id="original"><h2>原作与声音 <i>Artworks & sound</i></h2>{f.paintings.some(p=>p.panels)?<SourceWorksPanels film={f}/>:<SourceWorks film={f}/>}</section>}{f.credit&&<section id="original"><h2>原作与声音 <i>Artwork & sound</i></h2><div><p>{f.credit}</p></div></section>}
     <section><h2>画面记录 <i>Scene guide</i></h2><div>
       {f.scenes.map(([a,b,z,e])=><div class="scene"><small>{clock(a)} – {clock(b)}</small><p>{z}</p><p lang="en">{e}</p></div>)}
     </div></section>

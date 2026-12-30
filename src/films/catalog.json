@@ -1,5 +1,305 @@
 [
   {
+    "slug": "nobody",
+    "featureParagraph": 3,
+    "name": "所谓自由不过是看不见的控制罢了。",
+    "heading": "所谓自由不过是看不见的控制罢了。",
+    "titleNote": "英文释义 / English gloss · What We Call Freedom Is Nothing More than Invisible Control.",
+    "inner": "",
+    "work": "NOBODY",
+    "original": "https://hydonbai.art/works/nobody/",
+    "year": 2026,
+    "seconds": 104,
+    "uploadDate": "2026-12-30T21:12:17+08:00",
+    "video": "/videos/nobody.mp4",
+    "poster": "/images/films/nobody.jpg",
+    "posterSource": {
+      "frameIndex": 1536,
+      "fps": 30,
+      "timecode": "00:00:51:06",
+      "seconds": 51.2,
+      "zh": "红色帷幕之后，一个闭眼的孩子双手牵线，前方展开一座微缩城市。以正片实帧为底，排印已确认的发布标题。",
+      "en": "Behind red curtains, a child with closed eyes holds strings above a miniature city. The approved film title is typeset over a frame from the film."
+    },
+    "width": 1080,
+    "height": 1440,
+    "summary": "孩子睁眼，瞳孔中的灯光变成一座城。镜头掠过旋转木马，两名骑手开始追逐同一副空鞍。马影跨过两联画的接缝，在琴键上留下一个缺拍。提线的两端接力，窗灯传遍街道；即使线松了，动作仍然延续。片尾完整呈现四件 NOBODY 系列原作。",
+    "en": "A child opens his eyes and the lights reflected in his pupil become a city. Two carousel riders begin reaching for the same empty saddle. A horse’s shadow crosses a diptych and passes over a piano whose rhythm misses a beat. Movement passes between the two ends of a string and lights spread through the city; even when the string slackens, the gestures continue. The film concludes with the four complete paintings from NOBODY.",
+    "translation": [
+      "The French thinker René Girard suggested that we often discover what we want by imitating the desires of others. An object that once seemed unremarkable can suddenly become worth pursuing simply because the person who owns it is admired and envied.",
+      "While developing NOBODY, we kept returning to one question: even if a person stops taking part, the structure in which they live does not necessarily stop operating. In The Inherited Loop, the child is already asleep, yet the world around him continues according to the same rules. The ideas we repeatedly encounter from childhood can find their way even into our dreams and unconscious. Many years later, with the best of intentions, we may pass those same standards on to our own children.",
+      "This brings to mind Hannah Arendt’s reflections on thinking and judgement. When everyone follows certain rules out of habit and rarely asks whether they are reasonable, society can keep itself running without anyone in control.",
+      "For this film, we also tried an experiment. The first five accented piano notes establish a pattern; the sixth note is deliberately withheld. If you, too, found yourself waiting for it, in those few seconds you have experienced the very question the work addresses.",
+      "Hydon BAI（白海东）. A 104-second art film made in 2026, drawn from four oil paintings in the NOBODY series (2025).",
+      "Original score: AI-assisted generation, editing and mixing."
+    ],
+    "sourceYear": 2025,
+    "medium": {
+      "zh": "布面油画",
+      "en": "Oil on canvas"
+    },
+    "paintings": [
+      {
+        "zh": "永恒循环",
+        "en": "Repetition",
+        "url": "https://hydonbai.art/works/catalogue/#repetition",
+        "image": "/images/works/nobody/repetition.jpg",
+        "dimensions": "40 × 60 cm"
+      },
+      {
+        "zh": "间隙",
+        "en": "The Interval",
+        "url": "https://hydonbai.art/works/catalogue/#the-interval",
+        "image": "/images/works/nobody/the-interval.jpg",
+        "dimensions": "50 × 50 cm"
+      },
+      {
+        "zh": "被继承的循环",
+        "en": "The Inherited Loop",
+        "id": "https://hydonbai.art/films/nobody/#source-the-inherited-loop",
+        "url": "https://hydonbai.art/works/catalogue/#the-inherited-loop1",
+        "image": "/images/works/nobody/the-inherited-loop1.jpg",
+        "dimensions": "左联尺寸待核实 / Left panel size unverified · 右联 / Right: 40 × 60 cm",
+        "panels": [
+          {
+            "zh": "左联",
+            "en": "Left panel",
+            "url": "https://hydonbai.art/works/catalogue/#the-inherited-loop1",
+            "image": "/images/works/nobody/the-inherited-loop1.jpg",
+            "dimensions": null,
+            "sizeNote": "左联尺寸待核实 / Left panel size unverified"
+          },
+          {
+            "zh": "右联",
+            "en": "Right panel",
+            "url": "https://hydonbai.art/works/catalogue/#the-inherited-loop2",
+            "image": "/images/works/nobody/the-inherited-loop2.jpg",
+            "dimensions": "40 × 60 cm"
+          }
+        ]
+      },
+      {
+        "zh": "无人在控制",
+        "en": "Nobody in Control",
+        "url": "https://hydonbai.art/works/catalogue/#nobody-in-control",
+        "image": "/images/works/nobody/nobody-in-control.jpg",
+        "dimensions": "50 × 50 cm"
+      }
+    ],
+    "score": {
+      "zh": "原创配乐，AI辅助生成与剪辑混音。",
+      "en": "Original score created with AI assistance, followed by editing and mixing."
+    },
+    "sound": {
+      "dialogue": false,
+      "narration": false,
+      "zh": "正片没有对白或旁白。器乐与轻微机械节奏随木马、手势和画面位置接续；约 35 至 39.5 秒，前五次琴键重音建立期待，第六次故意留空。原作展签伴随配乐。",
+      "en": "There is no spoken dialogue or narration. Instrumental music and a light mechanical pulse follow the carousel, gestures and changes of scene. Between about 35 and 39.5 seconds, five accented piano notes establish an expectation; the sixth is deliberately withheld. The original score accompanies the final artwork labels."
+    },
+    "references": [
+      {
+        "type": "Person",
+        "name": "René Girard",
+        "zh": "勒内·吉拉尔",
+        "en": "René Girard"
+      },
+      {
+        "type": "Person",
+        "name": "Hannah Arendt",
+        "zh": "汉娜·阿伦特",
+        "en": "Hannah Arendt"
+      }
+    ],
+    "scenes": [
+      [
+        0,
+        12,
+        "孩子从闭眼到睁眼，瞳孔里的灯光扩展成城市。镜头穿街、飞越棚顶，木马的影子先于骑手起跳。",
+        "A child opens his eyes. Lights reflected in his pupil expand into a city. The camera flies through its streets and over the carousel canopy. A horse’s shadow moves ahead of its rider."
+      ],
+      [
+        12,
+        22,
+        "《永恒循环》的骑手随木马转动。白衣孩子起初没有松手，蓝衣孩子先探手，白衣孩子随之追逐同一副空鞍。木马已经走远，手仍伸向原处。",
+        "The riders from Repetition turn on the carousel. The child in white initially holds on. The child in blue reaches out, then the child in white reaches for the same empty saddle. The horse has passed, but the hand still reaches for it."
+      ],
+      [
+        22,
+        35,
+        "《被继承的循环》的两联在同一画面里出现。木马离开后，骨架还在转。马影越过画缝，睡着的孩子的脚随着节奏触向琴键。",
+        "The two panels of The Inherited Loop come together. After the horses disappear, the carousel structure keeps turning. A shadow crosses the seam of the diptych; the sleeping child’s foot reaches the keyboard in rhythm."
+      ],
+      [
+        35,
+        39.5,
+        "《间隙》的红色琴面上，影子换马、悬住、抓住金线。第六次，光点出现，琴键却没有落下。影子落脚，手里的线弯了。",
+        "On the red piano from The Interval, a shadow moves between horses, hangs in the air and grasps a golden thread. On the sixth beat, a light appears but the piano key does not fall. The shadow lands and the thread curves."
+      ],
+      [
+        39.5,
+        45.5,
+        "镜头离开熟睡的孩子，跟着一匹空马的吊线穿入钢琴内部。琴弦与滑过画面的提线接续。",
+        "The camera leaves the sleeping child, follows the suspended line of an empty horse and enters the piano. The strings of the piano lead into the puppet strings."
+      ],
+      [
+        45.5,
+        56.9,
+        "《无人在控制》的红色帷幕、闭眼孩子与微缩城市出现。一侧窗中动作先发生，手指随之移动；另一侧，手先动，窗灯才亮。",
+        "Red curtains, a child with closed eyes and a miniature city from Nobody in Control come into view. On one side, movement begins in a window and a finger follows. On the other, the hand moves first and a window lights up."
+      ],
+      [
+        56.9,
+        70.7,
+        "大手安静下来，线弯了。另一间窗中的红袖人物没有连接提线，却又做了一次相似的动作。窗灯逐渐传遍街道。",
+        "The large hand becomes still and the string slackens. In another window, a figure in red with no attached string repeats a similar gesture. Lights gradually spread along the streets."
+      ],
+      [
+        70.7,
+        82,
+        "影像回到已经睁开的眼睛。马影在虹膜中出现，又掠过额头；最后一次马影经过，目光停在镜头前。",
+        "The film returns to the open eyes. A horse’s shadow appears in the iris, then passes over the forehead. As it passes for the last time, the child looks towards the camera."
+      ],
+      [
+        82,
+        87,
+        "《永恒循环》完整原画及展签。",
+        "The complete painting Repetition and its label."
+      ],
+      [
+        87,
+        92,
+        "《间隙》完整原画及展签。",
+        "The complete painting The Interval and its label."
+      ],
+      [
+        92,
+        99,
+        "《被继承的循环》双联同屏及展签；左联尺寸待核实，右联 40 × 60 cm。",
+        "Both panels of The Inherited Loop are shown together with their label; the left panel size is unverified, and the right is 40 × 60 cm."
+      ],
+      [
+        99,
+        104,
+        "《无人在控制》完整原画及展签。",
+        "The complete painting Nobody in Control and its label."
+      ]
+    ],
+    "note": "无对白，无旁白。以下是正片画面中出现的中英双语叙事字幕与片尾四张展签，按语言分列；影片与封面保留手写签名及 @Hydon_Bai。 / No dialogue or narration. The text below reproduces the bilingual on-screen captions and the four closing artwork labels, separated by language. A handwritten signature and @Hydon_Bai remain on the film and cover.",
+    "reading": "同一副空鞍原先无人追逐，随后因为另一只手先伸出去而成为目标。影子和提线的运动把环境与个人的相互塑造变成能够看见的先后关系。琴键的缺拍也把观众带进这套结构：通过前五次重复，我们或许已经在等待第六次。线松了以后，原来栏外的动作仍然延续；觉察并不意味着循环就会停下来。",
+    "interpretation": "At first no one reaches for the empty saddle. It becomes a target after another hand reaches for it. Through the movements of shadows and strings, the film makes visible the sequence in which our surroundings shape us and we shape them. The missing piano beat draws the viewer into the structure: the first five repetitions may already have made us expect a sixth. Even after the strings slacken, gestures are repeated. Becoming aware does not mean the cycle immediately ceases.",
+    "body": [
+      "法国思想家勒内·吉拉尔（René Girard）曾提出，我们常常通过模仿别人的欲望来认识自己想要什么。一件本来没什么特别的东西，因为拥有它的人受到羡慕和认可，忽然就有了值得追逐的价值。",
+      "创作 NOBODY 系列的时候，我们反复思考一个问题：即使一个人停止参与，他所处的结构也不会因此停止运行。《被继承的循环》里那个孩子已经睡着了，周围的世界却依然按原来的规则运转。那些从小反复接触的观念，甚至会进入梦境和潜意识。许多年后，我们又会满怀善意地把同一套标准教给自己的孩子。",
+      "这让我想到汉娜·阿伦特（Hannah Arendt）关于思考与判断的讨论。当每个人都习以为常地执行某些规则，很少再问它们是否合理，控制者甚至不必存在，整个社会也能自行运转。",
+      "在这次影像创作中，我们还做了一个实验。前五次琴键的重音规律地出现，第六次却故意没有落下。如果看到这里时，你也在等待那一声，那么短短几秒钟，你已经亲身经历了作品所讨论的问题。",
+      "白海东（Hydon BAI）｜NOBODY 系列（2025）四件油画衍生艺术短片，2026，104秒。\n原创配乐｜AI辅助生成与剪辑混音。"
+    ],
+    "cues": [
+      [
+        25.033,
+        28.033,
+        "他只是存在着，纯粹地存在着。",
+        "He simply exists. He simply is."
+      ],
+      [
+        39.5,
+        41.3,
+        "也许只有一秒钟，",
+        "Perhaps for just a second,"
+      ],
+      [
+        41.3,
+        43.667,
+        "一切好像忽然停下来。",
+        "everything suddenly seems to stop."
+      ],
+      [
+        55.367,
+        57.367,
+        "他不仅是被塑造的，",
+        "He’s being shaped."
+      ],
+      [
+        60.8,
+        62.867,
+        "也是正在塑造他人的。",
+        "He’s shaping others, too."
+      ],
+      [
+        62.9,
+        65.267,
+        "这是每个人都在参与的游戏。",
+        "It’s a game we all play."
+      ],
+      [
+        65.367,
+        67.367,
+        "我们都是这样长大的",
+        "This is how we all grow up."
+      ],
+      [
+        67.467,
+        69.467,
+        "我们也是这样变老的",
+        "This is how we grow old, too."
+      ],
+      [
+        69.667,
+        71.567,
+        "此刻的我，是我",
+        "Am I myself right now,"
+      ],
+      [
+        71.6,
+        74.067,
+        "还是那个被塑造出来的“我”？",
+        "or the “me” I’ve been shaped into?"
+      ],
+      [
+        74.867,
+        76.567,
+        "这个问题没有答案",
+        "That question has no answer."
+      ],
+      [
+        77.433,
+        79.5,
+        "但或许，提出问题本身",
+        "But perhaps the very act of asking"
+      ],
+      [
+        79.5,
+        81.433,
+        "就是人类最后的自由",
+        "is humanity’s last freedom."
+      ],
+      [
+        82,
+        87,
+        "NOBODY — 01 / 04\n永恒循环\n白海东 · 2025 · 布面油画 · 40 × 60 cm",
+        "NOBODY — 01 / 04\nRepetition\nHydon BAI · 2025 · Oil on canvas · 40 × 60 cm"
+      ],
+      [
+        87,
+        92,
+        "NOBODY — 02 / 04\n间隙\n白海东 · 2025 · 布面油画 · 50 × 50 cm",
+        "NOBODY — 02 / 04\nThe Interval\nHydon BAI · 2025 · Oil on canvas · 50 × 50 cm"
+      ],
+      [
+        92,
+        99,
+        "NOBODY — 03 / 04\n被继承的循环\n白海东 · 2025 · 布面油画\n左联尺寸待核实 · 右联 40 × 60 cm",
+        "NOBODY — 03 / 04\nThe Inherited Loop\nHydon BAI · 2025 · Oil on canvas\nLeft panel size unverified · Right panel 40 × 60 cm"
+      ],
+      [
+        99,
+        104,
+        "NOBODY — 04 / 04\n无人在控制\n白海东 · 2025 · 布面油画 · 50 × 50 cm",
+        "NOBODY — 04 / 04\nNobody in Control\nHydon BAI · 2025 · Oil on canvas · 50 × 50 cm"
+      ]
+    ]
+  },
+  {
     "slug": "the-brittle-thorn",
     "featureParagraph": 3,
     "name": "在一颗石榴籽落地之前",
